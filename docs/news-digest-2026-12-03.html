@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Digest — 2026年12月3日（木）</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface2: #f0f2f6;
+  --border: #e2e5ed;
+  --text: #1a1d2e;
+  --text-muted: #5f6680;
+  --accent-blue: #3b6de0;
+  --accent-purple: #7c5cdb;
+  --accent-orange: #e8842a;
+  --accent-red: #e04848;
+  --accent-green: #1aab55;
+  --accent-cyan: #0ea5a5;
+  --gradient-1: linear-gradient(135deg, #3b6de0 0%, #7c5cdb 100%);
+  --gradient-2: linear-gradient(135deg, #e8842a 0%, #e04848 100%);
+  --gradient-3: linear-gradient(135deg, #1aab55 0%, #0ea5a5 100%);
+  --gradient-4: linear-gradient(135deg, #7c5cdb 0%, #e04848 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hero Header ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 40px 50px;
+  background: linear-gradient(160deg, #1e2a4a 0%, #253565 40%, #1e3a5f 70%, #1e2a4a 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(79,140,255,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 30%, rgba(160,124,255,0.12) 0%, transparent 40%);
+  animation: float 20s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(2%, -1%) rotate(1deg); }
+  66% { transform: translate(-1%, 1%) rotate(-0.5deg); }
+}
+.hero-content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #b8d0ff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+.hero-badge .pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+.hero h1 {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 0%, #a0b4d0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero .date {
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 400;
+}
+.hero .market-strip {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.market-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+.market-item .label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.market-item .value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Inter', monospace;
+  color: #fff;
+}
+.market-item .change {
+  font-size: 13px;
+  font-weight: 600;
+}
+.up { color: var(--accent-green); }
+.down { color: var(--accent-red); }
+.hero .up { color: #5ee89d; }
+.hero .down { color: #ff8a8a; }
+
+/* ── Layout ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ── Section Header ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 56px 0 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.section-header .sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── News Card ── */
+.news-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 24px;
+  transition: transform 0.2s, border-color 0.2s;
+  overflow: hidden;
+}
+.news-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(59,109,224,0.35);
+  box-shadow: 0 8px 32px rgba(30,42,74,0.08);
+}
+.news-card .card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 20px 0 0 20px;
+}
+.news-card .number {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 64px;
+  font-weight: 900;
+  font-family: 'Inter', sans-serif;
+  opacity: 0.06;
+  line-height: 1;
+}
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+.tag-breaking { background: rgba(224,72,72,0.08); color: var(--accent-red); }
+.tag-market { background: rgba(59,109,224,0.08); color: var(--accent-blue); }
+.tag-policy { background: rgba(124,92,219,0.08); color: var(--accent-purple); }
+.tag-tech { background: rgba(14,165,165,0.08); color: var(--accent-cyan); }
+.tag-hr { background: rgba(26,171,85,0.08); color: var(--accent-green); }
+.tag-research { background: rgba(232,132,42,0.08); color: var(--accent-orange); }
+
+.news-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+.news-card .summary {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.news-card .summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Key Metrics */
+.metrics {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.metric .metric-label {
+  color: var(--text-muted);
+}
+.metric .metric-value {
+  font-weight: 700;
+  font-family: 'Inter', monospace;
+}
+
+/* Impact Boxes */
+.impact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.impact-box {
+  padding: 20px;
+  border-radius: 14px;
+  background: #f7f8fb;
+  border: 1px solid var(--border);
+}
+.impact-box .impact-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.impact-box .impact-text {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.impact-box .impact-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.lm-impact .impact-label { color: var(--accent-blue); }
+.hr-impact .impact-label { color: var(--accent-green); }
+
+/* Card Footer */
+.card-footer {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 16px; flex-wrap: wrap;
+}
+
+/* Source Link */
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--accent-blue);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.source-link:hover { opacity: 1; }
+.source-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Share Button */
+.share-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 14px; border-radius: 100px;
+  background: transparent; border: 1px solid var(--border);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: var(--text-muted); cursor: pointer;
+  transition: all 0.18s ease; font-family: inherit; margin-left: auto;
+  appearance: none; -webkit-appearance: none;
+}
+.share-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+.share-btn:hover {
+  background: rgba(59,109,224,0.07);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(59,109,224,0.12);
+}
+.share-btn.copied {
+  background: rgba(26,171,85,0.08);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  transform: none; box-shadow: none;
+}
+
+/* ── Footer ── */
+.footer {
+  margin-top: 64px;
+  padding: 40px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.footer .disclaimer {
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 28px; }
+  .container { padding: 0 20px; }
+  .news-card { padding: 24px; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .market-strip { gap: 12px; }
+  .market-item { padding: 10px 14px; }
+  .market-item .value { font-size: 15px; }
+}
+</style>
+</head>
+<body><header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      DAILY INTELLIGENCE BRIEF
+    </div>
+    <h1>News Digest</h1>
+    <p class="date">2026年12月3日（木）｜ AI ROI × AI BPO × 開発コスト × AIセキュリティ × 国内企業動向 × AX支援</p>
+
+    <div class="market-strip">
+      <div class="market-item">
+        <div>
+          <div class="label">日経平均</div>
+          <div class="value">60,633円</div>
+        </div>
+        <span class="change up">▲277円・+0.46%（12/2終値）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">USD/JPY</div>
+          <div class="value">160円83銭</div>
+        </div>
+        <span class="change down">▼円安方向（12/3朝）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">S&amp;P 500</div>
+          <div class="value">$7,405.66</div>
+        </div>
+        <span class="change up">▲1.5pt・+0.02%（12/2終値）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">BPO市場</div>
+          <div class="value">$358.6B</div>
+        </div>
+        <span class="change up">▲CAGR 9.9%（AI・クラウドが牽引）</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-3);">💡</div>
+  <div>
+    <h2>AI効率 → ビジネス価値変換 グローバル事例</h2>
+    <span class="sub">Five9／Amazon（AWS re:Invent）— 2026年12月1〜2日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">01</span>
+  <div class="card-tag tag-research">💡 事例 12/2</div>
+  <h3>英住宅リフォームのAnglian、AI応対の導入から8か月で61万ポンドの追加売上。年間の通話件数は4.5倍に増え、運営費は据え置き</h3>
+  <p class="summary">
+    英国の住宅リフォーム大手Anglian Home Improvementsは、コンタクトセンター基盤Five9のAI応対を入れた最初の8か月で<strong>61万ポンド</strong>の追加売上を得たと発表した。営業時間外の問い合わせや応答の遅れで失っていた商談を拾えたためだと説明している。年間の通話件数は2022/23年度の48.6万件から2025/26年度の219.8万件へ<strong>4.5倍</strong>になり、待ち時間は10分から5分に半減した。予測発信による運営費の削減は年<strong>約71.9万ポンド</strong>と同社は見積もる。増員で対応する案は費用と管理負担が増えるとして退けた。数字はベンダーの発表に載った顧客側の自己申告で、算定方法は開示されていない。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">追加売上（導入後8か月）</span><span class="metric-value up">£610,000</span></div>
+    <div class="metric"><span class="metric-label">年間通話件数</span><span class="metric-value up">4.5倍</span></div>
+    <div class="metric"><span class="metric-label">平均待ち時間</span><span class="metric-value down">10分→5分</span></div>
+    <div class="metric"><span class="metric-label">予測発信による年間削減</span><span class="metric-value down">約£718,750</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：営業時間外の取りこぼしを回収した売上と、発信の自動化によるコスト削減を分けて開示している。自動化案件の効果報告を「削減額」だけでなく「回収した売上」でも示すかを決める場面で、算定の型として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">DX推進の9名が自動化の効果を報告するとき、削減工数だけで終わらせず、取りこぼしの回収のような売上側の指標をどう定義するかを考える材料になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.five9.com/news/news-releases/anglian-home-improvements-generates-ps610000-additional-revenue-five9" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Five9 — Anglian Home Improvements Generates £610,000 in Additional Revenue with Five9
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">02</span>
+  <div class="card-tag tag-market">💡 AI→粗利 12/1</div>
+  <h3>米ITサービスのPresidio、自社業務をAIで作り替えて1,500万ドル超の生産性向上と700万ドルの粗利増。経験を助言組織と現場常駐型の開発サービスとして販売</h3>
+  <p class="summary">
+    AWSはre:Invent 2026の発表まとめで、再販中心だった米ITサービスのPresidioがAmazon Bedrockで自社の業務を先に作り替え、<strong>1,500万ドル超</strong>の生産性向上と<strong>700万ドル</strong>の増分粗利を得たと紹介した。Presidioはこの経験を助言組織「Presidio Lighthouse」と、AIエージェントでコードを解析するサービスなどに転換している。11月30日には、顧客の現場に技術者を常駐させてエージェントを本番化するサービスで、初回の本番リリースを<strong>45〜90日</strong>で目指す型を公表し、賭け事業者のチャージバック証拠の収集を60分から5〜10分に縮めた例を示した。AWSは「顧客は時間でなく成果に払いたがっている」として、AWS Marketplaceでの成果連動価格を進めるとしている。生産性向上の算定期間と方法は開示されていない。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">自社の生産性向上</span><span class="metric-value up">1,500万ドル超</span></div>
+    <div class="metric"><span class="metric-label">増分粗利</span><span class="metric-value up">700万ドル</span></div>
+    <div class="metric"><span class="metric-label">初回本番リリース目標</span><span class="metric-value neutral">45〜90日</span></div>
+    <div class="metric"><span class="metric-label">証拠収集（顧客事例）</span><span class="metric-value down">60分→5〜10分</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>AXL</strong>｜商品ラインと提供モデル：自社で先に業務を作り替え、その実績を助言と常駐型開発の商品に転換した順序と、生産性と粗利を分けて示す開示の仕方が見える。自社のAI活用実績をAX支援商材の根拠として外に出すとき、どの数字を出すかを決める場面の比較材料になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">DX推進メンバーが社内の自動化成果を外部向けの事例に仕立てるとき、生産性の数字と粗利の数字を分けて書く手本になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      About Amazon — AWS re:Invent 2026: AI innovations, AWS news and launches
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-2);">🏭</div>
+  <div>
+    <h2>AI BPO — 納品の自動化とアウトカム型デリバリー</h2>
+    <span class="sub">Outsource Accelerator — 2026年12月1〜2日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">03</span>
+  <div class="card-tag tag-market">🏭 AI BPO 12/2</div>
+  <h3>Cognizant、S&P GlobalのインドGCCで金融データ「Capital IQ」を担う約1,500人の引き受けを協議。人件費は年3,800万〜4,500万ドル規模と推計</h3>
+  <p class="summary">
+    Cognizantが、S&P Globalのインドの自社拠点（GCC）でCapital IQのデータ運用を担う<strong>約1,500人</strong>を自社に移す方向で協議していると、Outsource Acceleratorが報じた（初報はETCIOの11月25日の記事）。この業務は元々Cognizantが受託しており、S&Pが内製化していたものを戻す形になる。S&Pは10月27日にCapital IQの分離を含む選択肢の検討を表明している。調査会社UnearthInsightは1人あたりの年間コストを2.5万〜3万ドルとみて、総額を<strong>年3,800万〜4,500万ドル</strong>と推計した。HFS ResearchのPhil Fersht氏は売却前に資産を軽くする典型的な動きとみる。協議は確定しておらず、S&Pはコメントを控え、Cognizantは回答していない。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">移管協議の対象人員</span><span class="metric-value neutral">約1,500人</span></div>
+    <div class="metric"><span class="metric-label">年間人件費の推計</span><span class="metric-value neutral">3,800万〜4,500万ドル</span></div>
+    <div class="metric"><span class="metric-label">1人あたり年間コスト推計</span><span class="metric-value neutral">2.5万〜3万ドル</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜契約構造：一度内製化した業務を、人ごとベンダーへ戻す移管型の契約が、事業売却の前処理として使われている。人ごと引き受ける型の案件を評価するとき、1,500人で年4,000万ドル前後という規模感と単価の参照値になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">DX推進で業務の切り出しを設計するメンバーに、移管の単位を「データ運用チーム」のような機能単位で区切る考え方の例として使える。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://news.outsourceaccelerator.com/cognizant-sp-global-capital-iq-talks/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Outsource Accelerator — Cognizant in talks to take on 1,500 S&P Global Capital IQ staff
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">04</span>
+  <div class="card-tag tag-hr">🏭 AI BPO 12/1</div>
+  <h3>フィリピンのBPO従業員団体、AIによる人員削減に抗議して全国一斉の業務停止を予告。AI起因の案件終了や再編で正社員1,000人超が影響を受けたと主張</h3>
+  <p class="summary">
+    フィリピンのBPO従業員でつくるBPO Employees Solidarity（BES）は11月28日に初の総会を開き、政府が保護策を講じなければ<strong>「National Day to Disconnect」</strong>と呼ぶ一斉の業務停止に踏み切ると警告した。BESは、AIを理由にした案件の終了や再編で<strong>正社員1,000人超</strong>が影響を受けたとし、配置転換の強要、降格、賃金の引き下げ、待機扱いの濫用への懸念を挙げた。要求は、労働者との協議、公正な再配置、所得の保障、再訓練、職業紹介などである。影響人数は団体側の主張で、企業名や内訳は示されていない。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">影響を受けたとする正社員</span><span class="metric-value down">1,000人超</span></div>
+    <div class="metric"><span class="metric-label">初の総会</span><span class="metric-value neutral">11月28日</span></div>
+    <div class="metric"><span class="metric-label">予告した手段</span><span class="metric-value neutral">全国一斉の業務停止</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜人員計画：委託先でのAI置き換えが、配置転換や所得保障をめぐる労務紛争として表に出てきた。海外の委託先を含む自動化計画を立てるとき、委託先の再配置方針を契約前の確認項目に加えるかを決める材料になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">DX推進メンバーが自動化の提案資料を作るとき、削減人数だけでなく浮いた人員の再配置先を示さないと現場の抵抗が強まるという論点の具体例になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://news.outsourceaccelerator.com/philippine-bpo-workers-work-stoppage-ai/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Outsource Accelerator — Philippine BPO workers' group threatens stoppage over AI layoffs
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-1);">🤖</div>
+  <div>
+    <h2>AI・テクノロジー 最新ニュース ｜ 自動化・開発生産性・コスト</h2>
+    <span class="sub">Amazon（AWS）— 2026年11月30日〜12月1日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">05</span>
+  <div class="card-tag tag-tech">🤖 コスト 12/1</div>
+  <h3>AWS、Bedrockに利用者や部署ごとの金額上限と、タスク難度によるモデル自動振り分けを追加。振り分けは最上位モデル固定と比べ推論費40〜50%減、monday.comの評価では平均57%減</h3>
+  <p class="summary">
+    AWSはre:Invent 2026で、Amazon Bedrockに「Bedrock Gateway」と「smart routing」を限定プレビューで追加した。Gatewayは利用者、グループ、IAMロールごとにドル建ての上限を設け、上限に達するとリクエストをモデルに届く前に止める。変更はCloudTrailに記録され、応答ごとに残り予算が返る。smart routingは同じモデル系列の中で難しい依頼を大きいモデルへ、簡単な依頼を安いモデルへ振り分け、初期結果で最上位モデル固定と比べ<strong>40〜50%</strong>低い推論費で同等の品質だという。開発者800人超のmonday.comは社内評価で平均<strong>57%</strong>の費用減とした。プレビュー段階で対象はAnthropicとOpenAIのモデルで、数値はAWSと顧客の初期結果である。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">推論費（初期結果）</span><span class="metric-value down">40〜50%減</span></div>
+    <div class="metric"><span class="metric-label">monday.comの社内評価</span><span class="metric-value down">平均57%減</span></div>
+    <div class="metric"><span class="metric-label">Bedrockの顧客支出</span><span class="metric-value up">2026年初から10倍超</span></div>
+    <div class="metric"><span class="metric-label">提供形態</span><span class="metric-value neutral">限定プレビュー</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>SRE-LT</strong>｜コーディングエージェントの費用管理：利用者単位の予算上限と難度別のモデル振り分けが、クラウド側の標準機能として出てきた。開発チームにエージェントの利用枠を配るとき、自前のゲートウェイを作るか既製機能に寄せるかを決める材料になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">SREイネーブリングの6名のうち、エージェント利用量の可視化と上限設定を設計する担当に、上限到達時に止めるか通知だけにするかという設計の選択肢を具体的に示せる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      About Amazon — New cost controls and smart routing in Amazon Bedrock give companies even more confidence to scale AI in production
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">06</span>
+  <div class="card-tag tag-tech">🤖 開発生産性 11/30</div>
+  <h3>独TUI、開発者1,800人がKiroを使い生産性は約30%向上、チームが独自のエージェント定義を作ると60%超。新メンバーの立ち上がりは45日から最短4日に</h3>
+  <p class="summary">
+    欧州の旅行大手TUIはAWSと共同で、AIコーディングツールKiroを<strong>1,800人</strong>の開発者が使っていると発表した。ツールを配っただけで生産性は<strong>約30%</strong>上がり、チームが独自のエージェント定義を作ったところでは<strong>60%超</strong>になったという。AI前提のチームに新メンバーが加わるまでの期間は、45日から一部で<strong>最短4日</strong>に縮んだ。仕様駆動開発を一緒に作りながら学ぶ「Builder Days」を開いて定着を支えている。開発以外では約1,400人が2か月足らずでAWS Quickを使い始めた。AWSの発表で、生産性の測り方は開示されていない。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">Kiro利用開発者</span><span class="metric-value up">1,800人</span></div>
+    <div class="metric"><span class="metric-label">生産性向上</span><span class="metric-value up">約30%（独自定義で60%超）</span></div>
+    <div class="metric"><span class="metric-label">オンボーディング</span><span class="metric-value down">45日→最短4日</span></div>
+    <div class="metric"><span class="metric-label">AWS Quick利用者</span><span class="metric-value up">約1,400人（2か月未満）</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>SRE-LT</strong>｜開発リードタイム：ツールを配っただけの約30%と、チームが自前のエージェント定義を作った60%超の差は、配布後の定着支援に工数をかける根拠になる。コーディングエージェント展開の次の段階を決めるとき、「配布」と「チーム別の定義づくり」を分けて効果を測る設計の参考になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">新人2名の立ち上げ期間を縮める手段として、チームの作業手順をエージェント定義に書き起こしておくやり方が使える。SREイネーブリングのメンバーには、仕様駆動開発を一緒に作りながら学ぶ勉強会の形式が参考になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://press.aboutamazon.com/aws/2026/11/tui-puts-agentic-ai-to-work-across-its-business-with-aws-quick-and-kiro" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      AWS Press Center — TUI puts agentic AI to work across its business with AWS Quick and Kiro
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-2);">🛡️</div>
+  <div>
+    <h2>AIセキュリティ — 新しい攻撃手法と防御手法</h2>
+    <span class="sub">Microsoft Security Blog／CertiK — 2026年11月25日〜12月1日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">07</span>
+  <div class="card-tag tag-breaking">🛡️ 攻撃手法 12/1</div>
+  <h3>AI支援の攻撃基盤「CyberStrikeAI」で通信事業者に侵入。7分で加入者情報に到達し、13分で別のサーバー3台にWebシェルを設置。Microsoftが閾値付きの探索クエリを公開</h3>
+  <p class="summary">
+    Microsoft Threat Intelligenceは12月1日、ある通信事業者（ISP）のLinuxサーバーへの侵入を分析し、攻撃者が管理するAI攻撃基盤CyberStrikeAIと結び付けた。最初のコマンドから<strong>約7分</strong>で加入者情報を照会し、<strong>13分以内</strong>に<strong>3台</strong>の別のサーバーへPHPのWebシェルを置いた。手口は、最初のサーバーのアプリ設定を読んで連携先のアップロード処理を見つけ、それを使って横展開するもので、外向き通信が遮断されると到達経路の違う隣接サーバーを中継役に仕立てた。同じタスクID命名とシェル操作の型を持つ侵入が<strong>ほかに7件</strong>あるが、Microsoftは同一の作戦とは断定しておらず、人とAIの作業分担も特定できていない。対策として、PHPからシェルを起動する関数の無効化、アプリの最小権限化、設定ファイルに秘密情報を置かないこと、侵害後の資格情報とSSH鍵の入れ替えを挙げた。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">加入者情報への到達</span><span class="metric-value up">約7分</span></div>
+    <div class="metric"><span class="metric-label">Webシェルを置いたサーバー</span><span class="metric-value up">13分で3台</span></div>
+    <div class="metric"><span class="metric-label">同じ型の別侵入</span><span class="metric-value neutral">7件</span></div>
+    <div class="metric"><span class="metric-label">探索クエリの閾値</span><span class="metric-value neutral">15分に5バッチ／1分に20種</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>セキュリティ</strong>｜Webサーバー起点の検知ルール：PHPやJavaなどのアプリ実行基盤から、見出し付きのシェルコマンドのまとまりが15分に5回以上流れる、1分に20種以上のコマンドが走るといった閾値付きの条件がそのまま検知ルールの叩き台になる。アラートを人が確認してから封じ込める現行の手順が、横展開まで13分という速度に間に合うかを見直す場面で使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">SREイネーブリングのメンバーが運用するLinux上のPHPやWebアプリについて、シェル実行関数の無効化と設定ファイル内の秘密情報の棚卸しを、定期運用の点検項目に加える材料になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Microsoft Security Blog — Threat actors use AI-assisted framework to target Linux systems
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">08</span>
+  <div class="card-tag tag-breaking">🛡️ 攻撃手法 11/25</div>
+  <h3>同じ重みでもMacでは指示を実行し、A100では無害。CertiKの「Weight2Shell」は、bf16の極小値の扱いの差でLLMの裏口を機材ごとに出し分け、SHA-256が一致しても見抜けない</h3>
+  <p class="summary">
+    ブロックチェーン監査のCertiKは、モデルの重みに仕込んだ裏口が、推論する機材によってだけ作動する手法「Weight2Shell」を11月25日に公開した。bf16の非正規化数（ごく小さい値）を、MacのPyTorch MPSは<strong>4,096件すべて</strong>ゼロとして扱い、NVIDIA A100のCUDAは保持するという差を突く。Qwen2.5-7B-Instructを使った実験では、同じ挨拶文に対し、MacではCalculatorを開くツール呼び出しを要求し、A100では普通の返答だけを返した。両環境のmodel.safetensorsは<strong>SHA-256が一致</strong>しており、ハッシュ照合ではすり替えを見抜けない。CertiKは対策として、最終チェックポイントを本番と同じハードウェア、推論エンジン、精度で監査すること、エージェントのツール要求を実行ログと突き合わせること、推論基盤を変えるたびに再検査することを挙げている。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">MPSでゼロになった積</span><span class="metric-value down">4,096件中4,096件</span></div>
+    <div class="metric"><span class="metric-label">Macでの拒否応答の検出（14B）</span><span class="metric-value up">20件中20件</span></div>
+    <div class="metric"><span class="metric-label">A100での検出</span><span class="metric-value neutral">20件中0件</span></div>
+    <div class="metric"><span class="metric-label">重みファイルのハッシュ</span><span class="metric-value neutral">SHA-256一致</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>セキュリティ</strong>｜外部モデルの受け入れ手順：ハッシュ照合と別環境での評価だけでは、配布元が仕込んだ機材依存の裏口を通してしまう。オープンウェイトのモデルを社内のエージェントに組み込むとき、評価を本番と同じ推論基盤で行うかどうかを受け入れ基準に入れる判断で使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">手元のMacでモデルやエージェントを試し、本番はクラウドのGPUで動かすメンバーにとって、検証環境と本番環境で挙動が一致する前提が崩れる例になる。ツール呼び出しの許可範囲とログ照合を設計に入れる理由として説明できる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.certik.com/blog/weight2shell-how-floating-point-differences-can-trigger-llm-backdoors" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      CertiK — Weight2Shell: How Floating-Point Differences Can Trigger LLM Backdoors
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-1);">🏢</div>
+  <div>
+    <h2>国内企業動向 ｜ 競合・隣接・スタートアップ</h2>
+    <span class="sub">PR TIMES（プロジェクトホールディングス・エン）— 2026年12月2日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">09</span>
+  <div class="card-tag tag-market">🏢 隣接 12/2</div>
+  <h3>プロジェクトHD、資本業務提携先の運送業向けサービス会社で提供業務の工数を3か月で約80%削減。出資して経営に入り、AI前提で業務を作り直す支援モデル</h3>
+  <p class="summary">
+    コンサルティングのプロジェクトホールディングスは、2026年9月に資本業務提携した六興実業（中小トラック運送会社向けの「トラック経営の見える化」サービス）への支援成果を公表した。運行・会計データの入力・集計から車両別採算の分析、レポート作成までの提供業務を、既存プロセスにツールを載せるのでなく生成AI前提で作り直し、提携から約3か月で<strong>工数を約80%削減</strong>したという。支援は事業戦略の再設計、BPR、現場への定着、経営管理の伴走まで一体で、<strong>約半年後の単月黒字化</strong>を目標に置く。資本を入れて経営チームの一員として入る点が、通常の受託型AX支援と異なる。削減率は当事者の自己申告で、算定方法は開示されていない。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">提供業務の工数</span><span class="metric-value up">約80%削減</span></div>
+    <div class="metric"><span class="metric-label">期間</span><span class="metric-value neutral">提携から約3か月</span></div>
+    <div class="metric"><span class="metric-label">目標</span><span class="metric-value neutral">約半年後に単月黒字化</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>AXL</strong>｜提供モデルと価格の比較軸：AX支援の対価を人月や研修費でなく出資リターンで回収する型が中堅・中小向けに出てきた。自社のAX支援で成果連動や継続伴走の契約形態を議論するとき、資本関与型という第三の選択肢の実例として示せる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">DX推進の9名には、業務を「AIを載せる」のでなく「AI前提で作り直す」BPRの進め方（入力・集計・分析・レポートという工程分解）が、社内業務の自動化案件の設計見本になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000000047.000023554.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — プロジェクトホールディングス、資本業務提携先の六興実業に対するAI実装・経営変革支援の成果を発表
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">10</span>
+  <div class="card-tag tag-market">🏢 隣接 12/2</div>
+  <h3>エンの適性検査「Talent Analytics」、人材要件を入れるとAIが3段階の合格基準案と面接質問を自動生成。115万人超の受検データで採用から配置・抜擢まで</h3>
+  <p class="summary">
+    エンはオンライン適性検査「Talent Analytics」に新機能「AIインサイト」を搭載した。求人内容や期待する役割を入力すると、AIが測定項目から注目すべき項目を選び、<strong>「幅広く」「標準」「厳選」の3段階</strong>で基準値の案を示す。基準案は応募者だけでなく社員の受検データにも当てられ、配置転換や次世代リーダー候補の抽出に使える。面接の掘り下げ質問と動機づけの訴求ポイントも自動生成する。製品は<strong>115万人以上の受検データ</strong>をもとに開発され、AIは合否を判断しないと明記している。料金は非公開。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">基準案</span><span class="metric-value neutral">3段階（幅広く・標準・厳選）</span></div>
+    <div class="metric"><span class="metric-label">受検データ</span><span class="metric-value neutral">115万人以上</span></div>
+    <div class="metric"><span class="metric-label">用途</span><span class="metric-value up">採用・配置・抜擢</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>結節</strong>｜採用アセスメントの競争軸：適性検査の価値が「測る」から「要件を基準に翻訳して社内データにも当てる」へ移っている。採用と配置の両方に効くデータ商材を経営と議論するとき、要件定義をAIが肩代わりする具体例として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">DX推進とSREイネーブリングのメンバー採用で面接官を務める人には、「主体性」のような抽象語を測定可能な基準に落とす発想が、評価のばらつきを減らす手がかりになる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000001320.000000725.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — 採用から配置、抜擢まで使える「基準づくり」をAIが支援。エンの適性検査『Talent Analytics』に新機能搭載
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-3);">🧭</div>
+  <div>
+    <h2>AXコンサル・支援 — 他社の商材と提供モデル</h2>
+    <span class="sub">PR TIMES（Wanderlust・グッドワークス）— 2026年12月1〜2日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">11</span>
+  <div class="card-tag tag-market">🧭 価格・契約 12/1</div>
+  <h3>松尾研発のWanderlust、AX対象業務の選定からPoC設計までを1か月320万円の定額パッケージに。週ごとの4工程で1業務に絞り、開発・導入は約3か月で別見積</h3>
+  <p class="summary">
+    AI insideグループのAIコンサルティング会社Wanderlustが「AX対象業務選定パッケージ」の提供を始めた。AIコンサルとエンジニアのチームが伴走し、1週目に部署選定、2週目に業務棚卸し、3週目に効果とコストを見積もって<strong>成果に直結する1業務</strong>に絞り、4週目にPoCの合格ラインと効果の評価方法を設計する。ここまでを<strong>1か月・320万円</strong>で実施し、同じチームが開発と現場導入を<strong>約3か月</strong>（費用は個別見積）で担う。対象はAI導入を検討中の企業と、導入したが効果を実感できていない企業で、後者には既存の取り組みの診断から入る。知見の根拠として<strong>100件以上</strong>のプロジェクト実績を挙げる。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">選定パッケージ</span><span class="metric-value neutral">1か月・320万円</span></div>
+    <div class="metric"><span class="metric-label">開発・導入</span><span class="metric-value neutral">約3か月・個別見積</span></div>
+    <div class="metric"><span class="metric-label">過去プロジェクト</span><span class="metric-value up">100件以上</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>AXL</strong>｜商品ラインと価格：AX支援の入口を「対象業務を1つに絞るまで」で切り出し、定額で売る設計である。自社のAX支援で初回契約の範囲と価格帯を決めるとき、上流の選定工程を独立商品にした1か月300万円台の比較点になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">DX推進の9名には、効果とコストの見積もりで対象を1業務に絞り、PoC前に合格ラインと評価方法を決める手順が、社内案件の起案書の型としてそのまま使える。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000000049.000115303.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — 最短2ヶ月間で業務棚卸しからAI実装を行う「AX対象業務選定パッケージ」の提供を開始
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">12</span>
+  <div class="card-tag tag-market">🧭 新商材 12/2</div>
+  <h3>東京DXカレッジ、Claude Codeのアカウント料込みのAI駆動開発研修を8時間8万円・16時間16万円で。2027年度新卒の配属前研修にも</h3>
+  <p class="summary">
+    グッドワークスが運営する東京DXカレッジは、階層別の「AI実践人材育成パッケージ研修」（全5コース）を始めた。エンジニア向けは、Claude Code、GitHub Copilot、Codexの使い分けから要件整理、テスト生成、AI生成コードのレビューとセキュリティ確認までを演習する「AIエージェント・開発活用」（<strong>8時間・8万円</strong>、3名以上）と、既存システムを題材に調査、Plan、実装、Test、Review、PRの流れを回し、AI開発ガイドラインを成果物に残す「AI駆動ソフトウェア開発実践」（<strong>16時間・16万円</strong>、人数条件なし）の2コース。いずれも研修で使う<strong>Claude Codeのアカウント料金を受講料に含む</strong>（税抜）。ほかに全社員向けリテラシー、業務活用、管理職向けのAI推進・組織活用があり、2027年度新卒の社内研修後の追加受講も想定する。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">開発活用コース</span><span class="metric-value neutral">8時間・8万円</span></div>
+    <div class="metric"><span class="metric-label">AI駆動開発実践</span><span class="metric-value neutral">16時間・16万円</span></div>
+    <div class="metric"><span class="metric-label">コース数</span><span class="metric-value neutral">全5コース</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>AXL</strong>｜価格と提供モデル：エンジニア向けAI駆動開発研修の相場が1時間あたり1万円（税抜、ツール料込み）で示された。AIリスキリング商材でエンジニア層向けコースの価格や、ツール費を研修に含めるかを決めるときの比較点になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">SREイネーブリングの6名には、既存コードを題材に影響調査からPRまでをAI前提で回し、ガイドラインを成果物に残す構成が、社内でAI駆動開発を広める勉強会の設計見本になる。新人2名の配属後研修の内容を決める参考にもなる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000000031.000028237.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — SIer・SESから金融・製造・公共・医療まで。2027年度新卒研修にも対応する「AI実践人材育成パッケージ研修」を提供開始（エンジニア向けAI駆動開発2コース完備）
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+</main>
+
+<footer class="footer">
+  <div class="disclaimer">
+    <p style="margin-bottom: 12px; color: var(--text); font-weight: 600; font-size: 14px;">
+      Daily Intelligence Brief
+    </p>
+    <p>本レポートは公開情報源に基づくAI生成サマリーであり、
+    投資助言や法的助言を構成するものではありません。
+    正確性については各出典をご確認ください。</p>
+    <p style="margin-top: 12px; opacity: 0.5;">
+      Generated by Claude — 2026年12月3日 — For internal use
+    </p>
+  </div>
+</footer>
+</body>
+</html>
