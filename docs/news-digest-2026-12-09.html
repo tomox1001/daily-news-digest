@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Digest — 2026年12月9日（水）</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface2: #f0f2f6;
+  --border: #e2e5ed;
+  --text: #1a1d2e;
+  --text-muted: #5f6680;
+  --accent-blue: #3b6de0;
+  --accent-purple: #7c5cdb;
+  --accent-orange: #e8842a;
+  --accent-red: #e04848;
+  --accent-green: #1aab55;
+  --accent-cyan: #0ea5a5;
+  --gradient-1: linear-gradient(135deg, #3b6de0 0%, #7c5cdb 100%);
+  --gradient-2: linear-gradient(135deg, #e8842a 0%, #e04848 100%);
+  --gradient-3: linear-gradient(135deg, #1aab55 0%, #0ea5a5 100%);
+  --gradient-4: linear-gradient(135deg, #7c5cdb 0%, #e04848 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hero Header ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 40px 50px;
+  background: linear-gradient(160deg, #1e2a4a 0%, #253565 40%, #1e3a5f 70%, #1e2a4a 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(79,140,255,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 30%, rgba(160,124,255,0.12) 0%, transparent 40%);
+  animation: float 20s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(2%, -1%) rotate(1deg); }
+  66% { transform: translate(-1%, 1%) rotate(-0.5deg); }
+}
+.hero-content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #b8d0ff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+.hero-badge .pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+.hero h1 {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 0%, #a0b4d0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero .date {
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 400;
+}
+.hero .market-strip {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.market-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+.market-item .label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.market-item .value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Inter', monospace;
+  color: #fff;
+}
+.market-item .change {
+  font-size: 13px;
+  font-weight: 600;
+}
+.up { color: var(--accent-green); }
+.down { color: var(--accent-red); }
+.hero .up { color: #5ee89d; }
+.hero .down { color: #ff8a8a; }
+
+/* ── Layout ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ── Section Header ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 56px 0 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.section-header .sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── News Card ── */
+.news-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 24px;
+  transition: transform 0.2s, border-color 0.2s;
+  overflow: hidden;
+}
+.news-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(59,109,224,0.35);
+  box-shadow: 0 8px 32px rgba(30,42,74,0.08);
+}
+.news-card .card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 20px 0 0 20px;
+}
+.news-card .number {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 64px;
+  font-weight: 900;
+  font-family: 'Inter', sans-serif;
+  opacity: 0.06;
+  line-height: 1;
+}
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+.tag-breaking { background: rgba(224,72,72,0.08); color: var(--accent-red); }
+.tag-market { background: rgba(59,109,224,0.08); color: var(--accent-blue); }
+.tag-policy { background: rgba(124,92,219,0.08); color: var(--accent-purple); }
+.tag-tech { background: rgba(14,165,165,0.08); color: var(--accent-cyan); }
+.tag-hr { background: rgba(26,171,85,0.08); color: var(--accent-green); }
+.tag-research { background: rgba(232,132,42,0.08); color: var(--accent-orange); }
+
+.news-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+.news-card .summary {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.news-card .summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Key Metrics */
+.metrics {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.metric .metric-label {
+  color: var(--text-muted);
+}
+.metric .metric-value {
+  font-weight: 700;
+  font-family: 'Inter', monospace;
+}
+
+/* Impact Boxes */
+.impact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.impact-box {
+  padding: 20px;
+  border-radius: 14px;
+  background: #f7f8fb;
+  border: 1px solid var(--border);
+}
+.impact-box .impact-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.impact-box .impact-text {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.impact-box .impact-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.lm-impact .impact-label { color: var(--accent-blue); }
+.hr-impact .impact-label { color: var(--accent-green); }
+
+/* Card Footer */
+.card-footer {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 16px; flex-wrap: wrap;
+}
+
+/* Source Link */
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--accent-blue);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.source-link:hover { opacity: 1; }
+.source-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Share Button */
+.share-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 14px; border-radius: 100px;
+  background: transparent; border: 1px solid var(--border);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: var(--text-muted); cursor: pointer;
+  transition: all 0.18s ease; font-family: inherit; margin-left: auto;
+  appearance: none; -webkit-appearance: none;
+}
+.share-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+.share-btn:hover {
+  background: rgba(59,109,224,0.07);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(59,109,224,0.12);
+}
+.share-btn.copied {
+  background: rgba(26,171,85,0.08);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  transform: none; box-shadow: none;
+}
+
+/* ── Footer ── */
+.footer {
+  margin-top: 64px;
+  padding: 40px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.footer .disclaimer {
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 28px; }
+  .container { padding: 0 20px; }
+  .news-card { padding: 24px; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .market-strip { gap: 12px; }
+  .market-item { padding: 10px 14px; }
+  .market-item .value { font-size: 15px; }
+}
+</style>
+</head>
+<body><header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      DAILY INTELLIGENCE BRIEF
+    </div>
+    <h1>News Digest</h1>
+    <p class="date">2026年12月9日（水）｜ エージェント利用統計 × AIの費用統制 × GCCの運営モデル × 価格上昇への備え × エージェントを悪用する攻撃 × 政府のエージェント基準 × 国内企業動向 × AX支援の価格 × 成果課金の組織</p>
+
+    <div class="market-strip">
+      <div class="market-item">
+        <div>
+          <div class="label">日経平均</div>
+          <div class="value">60,012円</div>
+        </div>
+        <span class="change up">▲389円・+0.65%（12/8終値）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">USD/JPY</div>
+          <div class="value">160円78銭</div>
+        </div>
+        <span class="change down">▼円安方向（12/9朝）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">S&amp;P 500</div>
+          <div class="value">7,257.88</div>
+        </div>
+        <span class="change up">▲35.3pt・+0.49%（12/8終値）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">BPO市場</div>
+          <div class="value">$358.6B</div>
+        </div>
+        <span class="change up">▲CAGR 9.9%（AI・クラウドが牽引）</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-4);">🔥</div>
+  <div>
+    <h2>X(Twitter)で話題 — AI・テック最新バズ</h2>
+    <span class="sub">Hacker News経由 OpenRouter — 2026年12月公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-4);"></div>
+  <span class="number">01</span>
+  <div class="card-tag tag-research">🔥 HN話題 12/9</div>
+  <h3>OpenRouterの年次データ、エージェント用キーがトークンの79%を占めるまでに。会話は平均112ターンで、100万トークンの平均単価は1年で0.88ドルから0.14ドルへ84%下落</h3>
+  <p class="summary">
+    API仲介サービスのOpenRouterが、2026年11月までの利用データをまとめた「State of AI 2026」を公開し、Hacker Newsで話題になった。エージェント用のAPIキーが送るトークンは2025年12月の<strong>19%</strong>から2026年11月に<strong>79%</strong>へ増え、支出でも<strong>54%</strong>を占める。エージェント用キーの会話は10月に平均<strong>112ターン</strong>で、リクエストの<strong>80%</strong>でツールを呼ぶ（人が使うキーは6ターン、1%）。有料トークン100万あたりの平均単価は1月第1週の<strong>0.88ドル</strong>から11月23日の週に<strong>0.14ドル</strong>へ84%下がり、そのうち<strong>33ポイント</strong>はプロンプトキャッシュの効果だった（キャッシュされた入力の比率は28%から85%へ）。コーディング支出に占めるAnthropicの比率は1月19日の週の76%から7月初めに63%へ下がり、各社の競争が強まっている。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">エージェントのトークン比率</span><span class="metric-value up">79%</span></div>
+    <div class="metric"><span class="metric-label">平均ターン数</span><span class="metric-value ">112</span></div>
+    <div class="metric"><span class="metric-label">100万トークン単価</span><span class="metric-value up">−84%</span></div>
+    <div class="metric"><span class="metric-label">キャッシュ寄与</span><span class="metric-value up">33pt</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>SRE-LT</strong>｜開発リードタイム：エージェントは人の利用と比べてターン数が約19倍あり、単価の下落分の3分の1がキャッシュの効き方で決まるという実測値が出た。コーディングエージェントの費用を見積もるときは、モデル単価より先にキャッシュ率とターン数を見る、という順序の根拠になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">SREイネのメンバーがエージェントの費用を「1回の質問の値段」で考えていると見積もりを外す。自分のタスクのターン数とキャッシュ率をログで確かめ、この統計と比べる演習は、費用感覚を数字で持つ練習になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://openrouter.ai/state-of-ai/2026" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      OpenRouter — State of AI 2026
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-3);">💡</div>
+  <div>
+    <h2>AI効率 → ビジネス価値変換 グローバル事例</h2>
+    <span class="sub">Bain & Company（CFO Dive）— 2026年12月7日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">02</span>
+  <div class="card-tag tag-research">💡 調査 12/7</div>
+  <h3>CFOの77%がAIエージェントの想定外コストを経験、エージェントごとに予算と責任者の両方を置く企業は23%。Bainが売上10億ドル超の財務責任者150人を調査</h3>
+  <p class="summary">
+    Bain & Companyが売上10億ドル超の企業の財務リーダー<strong>150人</strong>に聞いた調査を、CFO Diveが報じた。<strong>77%</strong>がAIエージェントに関する想定外のコストを経験した一方で、「強く懸念している」のは<strong>17%</strong>にとどまる。特定のエージェントに専用予算と専任の事業オーナーの両方を割り当てている企業は<strong>23%</strong>、エージェントの行動に対する責任者を決めている企業は<strong>28%</strong>しかない。BainのMichael Heric氏は、法人カードのようにエージェントごとにオーナー、予算、コストセンターを付け、従業員のように管理するよう勧める。買掛金の例外処理エージェントの例では、請求書1件あたりのコストへの効果は「今はあまり測られていない」という。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">想定外コストを経験</span><span class="metric-value down">77%</span></div>
+    <div class="metric"><span class="metric-label">予算と責任者あり</span><span class="metric-value down">23%</span></div>
+    <div class="metric"><span class="metric-label">責任者を決めている</span><span class="metric-value ">28%</span></div>
+    <div class="metric"><span class="metric-label">対象</span><span class="metric-value ">150人</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：納品業務にエージェントを入れても、1件あたりの処理コストを測らなければ粗利率の改善として示せない、という論点を大企業の財務側の数字が裏づけた。エージェントごとにオーナーと予算を置き、件数あたりのコストを記録する設計は、自動化の効果を経営に説明する前提条件になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">DXUで自動化を作るメンバーは、完成した仕組みの稼働後の費用と責任者まで決めずに手放しがちである。作ったエージェントに「誰が予算を持ち、何を1件あたりで測るか」を書き添える型を求めると、要件定義の範囲を運用まで広げる練習になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.cfodive.com/news/cfos-manage-ai-agents-employees-bain-company-cost-roi-survey/876604/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      CFO Dive — CFOs should manage AI agents like employees: Bain (2026/12/7)
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-2);">🏭</div>
+  <div>
+    <h2>AI BPO — 納品の自動化とアウトカム型デリバリー</h2>
+    <span class="sub">HFS Research — 2026年12月8日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">03</span>
+  <div class="card-tag tag-research">🏭 調査 12/8</div>
+  <h3>インドのGCCの79%がAIの実験段階を越えたが、エージェント前提で運営モデルを作り直したのは10%。買い手の61%は成果連動や従量を含む課金を望み、契約後に残したいのは人ではなくプレイブック（78%）</h3>
+  <p class="summary">
+    HFS ResearchはVirtusaと共同で、銀行とライフサイエンスの本社およびGCC（グローバル・ケイパビリティ・センター）のリーダー<strong>101人</strong>を調べた。AIの実験段階を越えたセンターは<strong>79%</strong>、デリバリーにAIを組み込んだのは46%だが、エージェント前提で運営モデルを作り直したのは<strong>10%</strong>にとどまる。<strong>77%</strong>は今も人数のピラミッドで要員を計画し、エージェントが担った仕事の割合を示せるのは15%だった。課金では、成果連動や従量を含むハイブリッド型を望む買い手が<strong>61%</strong>で、現在の利用率48%を上回る。契約終了時に買い手が引き取りたいのはプレイブック（<strong>78%</strong>）、ワークフローのIP（67%）、本番稼働中のエージェント（62%）で、人を引き取りたいのは<strong>18%</strong>だけだった。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">実験段階を越えた</span><span class="metric-value up">79%</span></div>
+    <div class="metric"><span class="metric-label">運営モデル再設計</span><span class="metric-value down">10%</span></div>
+    <div class="metric"><span class="metric-label">ハイブリッド課金を希望</span><span class="metric-value up">61%</span></div>
+    <div class="metric"><span class="metric-label">人を引き取りたい</span><span class="metric-value down">18%</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：買い手が契約後に欲しがるのは人ではなくプレイブックとエージェントだ、という比率が出た。納品の自動化で作る手順書やエージェントを「納品物」として設計できれば、人数に比例しない価格の根拠になり、成果連動型の価格設計を議論するときの外部の相場として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">納品の自動化を担うメンバーには、作業を自動化する発想はあっても、作った手順書やエージェントを再利用できる資産として残す発想が弱い。案件ごとに「次の顧客で使い回せる部品は何か」を振り返る問いを加えると、探索と実行の物差しを分けて考える練習になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.hfsresearch.com/research/gcc-agents-are-live-fix-the-operating-model/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      HFS Research — GCC agents are live. Fix the operating model (2026/12/8)
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-1);">🤖</div>
+  <div>
+    <h2>AI・テクノロジー 最新ニュース ｜ 自動化・開発生産性・コスト</h2>
+    <span class="sub">The Register・Trail of Bits — 2026年12月7日・8日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">04</span>
+  <div class="card-tag tag-tech">🤖 事例 12/7</div>
+  <h3>Airbus、AIの事業計画に「エンジン価格が5倍になっても成り立つこと」を条件化。17のエージェントを作りながら、高くなりすぎたら人に戻すPlan Bを最初から用意</h3>
+  <p class="summary">
+    The Registerによると、Airbusは開発にAnthropicのClaudeを、Google Workspaceと合わせてGeminiを使い、社内の各部門で<strong>17</strong>のエージェントを作っている。デジタル担当EVPのCatherine Jestin氏は、AIエンジンの価格が<strong>5倍</strong>になっても事業計画が耐えられなければならないと述べた。エージェントの価格が高くなりすぎたときに人の作業へ戻せるPlan Bを用意し、初日から災害復旧計画と感度分析を組み込んでいる。事業部門は今後、社員と外部人材に加えてエージェントの予算も組み、3者に仕事を配分する必要があるという。記事は、主要ベンダーが今年相次いで従量課金へ移ったことにも触れている。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">価格上昇の耐性条件</span><span class="metric-value ">5倍</span></div>
+    <div class="metric"><span class="metric-label">作成中のエージェント</span><span class="metric-value up">17</span></div>
+    <div class="metric"><span class="metric-label">予算の配分先</span><span class="metric-value ">3者</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>SRE-LT</strong>｜開発リードタイム：コーディングエージェントの効果試算を今の単価で置くと、値上げ1回で前提が崩れる。単価が数倍になってもリードタイム短縮の投資が回収できるかを感度分析で示す方法は、来年度のツール費用を見積もる議論でそのまま使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">エージェントに頼る作業ほど、使えなくなったときに人が手で戻せる手順が失われやすい。SREイネで自動化した運用業務について、手作業に戻すときの手順と所要時間を残しておくよう求めると、設計の抜けを見つける訓練になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.theregister.com/ai-and-ml/2026/12/07/airbus-builds-a-plan-b-for-the-day-ai-stops-being-cheap/5314655" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      The Register — Airbus builds a &#x27;Plan B&#x27; for the day AI stops being cheap (2026/12/7)
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">05</span>
+  <div class="card-tag tag-tech">🤖 実践知 12/8</div>
+  <h3>AIエージェントで上流に500件超の修正をマージしたTrail of Bits、130件超のうち21件が既存の動作を壊していたと公表。回帰を検知するプラグインの誤検知はCodex単体より25%少なかった</h3>
+  <p class="summary">
+    セキュリティ企業のTrail of Bitsは、Codexを使ってOSSの脆弱性を直し、上流に<strong>500件超</strong>をマージした経験から、修正の進め方を公開した。土台は約<strong>33,500件</strong>の上流コミットの破壊チェックと数千件のエージェントセッションである。マージ済みの<strong>130件超</strong>を調べると<strong>21件</strong>が以前の動作を壊していたため、修正前後の差を再現できたときだけ回帰と判定するプラグインを作り、誤検知はCodex単体より<strong>25%</strong>少なくなった。脅威モデルを先に作って弱い指摘を切ること（ある暗号ライブラリでは22件中7件を除外）、再現・修正・検証を別のエージェントに分けて自己採点させないことも勧める。レビューしやすい単位で出した結果、Scapyでは3週間で80件がマージされた。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">マージ済み修正</span><span class="metric-value up">500件超</span></div>
+    <div class="metric"><span class="metric-label">回帰を起こした修正</span><span class="metric-value down">21/130件超</span></div>
+    <div class="metric"><span class="metric-label">誤検知の削減</span><span class="metric-value up">−25%</span></div>
+    <div class="metric"><span class="metric-label">Scapyのマージ</span><span class="metric-value up">3週間で80件</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>SRE-LT</strong>｜開発リードタイム：エージェントが書いた修正の約6件に1件が既存機能を壊していた、という実測が出た。実装区間の短縮を急ぐほど回帰でQAの手戻りが増えるため、エージェントの修正を「修正前に失敗、修正後に成功」で受け入れる基準は、設計とQAに比重を移す方針と直接つながる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">エージェントに実装を任せたメンバーが、自分で検証まで済ませて自己採点する進め方になっていないかを確かめる材料になる。再現、修正、検証の担当を分ける型を、レビューの観点として新卒の立ち上げにも使える。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Trail of Bits — A patching playbook built from 500 merged fixes (2026/12/8)
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-2);">🛡️</div>
+  <div>
+    <h2>AIセキュリティ — 新しい攻撃手法と防御手法</h2>
+    <span class="sub">Microsoft Threat Intelligence・MCP公式リポジトリ — 2026年12月8日・5日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">06</span>
+  <div class="card-tag tag-breaking">🛡️ 攻撃手法 12/8</div>
+  <h3>ClickFixで入れた偽「PDF Viewer」拡張が、正規のコーディングエージェントOpenCodeを自動承認で起動してCookieを盗ませる。拡張を消しても1時間ごとに再設置され、Microsoftはエージェントを「実行ソフトウェア」として管理するよう勧告</h3>
+  <p class="summary">
+    Microsoft Threat Intelligenceは12月8日、暗号資産の利用者を狙ったClickFix攻撃を公表した。偽のreCAPTCHA画面で利用者自身にWin+Rからコマンドを貼り付けて実行させ、Mark-of-the-Webを外したうえで、Chrome、Edge、Brave、Operaに未パッケージの拡張「PDF Viewer」を登録する。続いて正規のコーディングエージェントOpenCodeを、<strong>自動承認を有効にした状態</strong>で起動し、「緊急バックアップ」と称するプロンプトでシステム情報とブラウザのCookie DBを集めて送らせる。拡張は最大<strong>5,000件</strong>の閲覧履歴も返す。スケジュールタスク「PDFViewerMaintenance」が<strong>1時間ごと</strong>にインストーラーを取り直すため、拡張だけを消しても再設置される。Microsoftは、エージェントのツールを実行ソフトウェアとして管理し、無許可の導入と無人実行の構成を制御すること、拡張の許可リスト化、開発者モードの制限を挙げ、検知クエリとIOCを公開した。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">悪用されたエージェント</span><span class="metric-value ">OpenCode</span></div>
+    <div class="metric"><span class="metric-label">再設置の間隔</span><span class="metric-value down">1時間</span></div>
+    <div class="metric"><span class="metric-label">窃取される履歴</span><span class="metric-value down">最大5,000件</span></div>
+    <div class="metric"><span class="metric-label">対象ブラウザ</span><span class="metric-value ">4種</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>セキュリティ</strong>｜正規のコーディングエージェントが、自動承認の設定ひとつで攻撃者の実行基盤になる手口である。開発端末でエージェントCLIの導入を許可制にし、自動承認モードでの起動とスケジュールタスクの新規登録を検知の対象に加えると、総点検で洗い出す項目に具体的な検知ルールとして足せる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">エージェントを自動承認で動かす設定は、開発の速さを求めるメンバーほど使いがちである。SREイネで、どのタスクなら自動承認を許すかの基準を言葉にさせると、速度と安全の線引きを自分で説明する練習になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Microsoft Security Blog — ClickFix campaign targets crypto users with AI coding agent (2026/12/8)
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">07</span>
+  <div class="card-tag tag-breaking">🛡️ 脆弱性 12/5</div>
+  <h3>MCP公式リファレンスサーバーが32件の脆弱性を一度に修正、重大5件はすべてgit用サーバー。細工したリポジトリを扱わせると、エージェントのgit操作中に任意のプログラムが走りうる</h3>
+  <p class="summary">
+    Model Context Protocolの公式リファレンスサーバー群は12月5日のv2.7.0で、<strong>32件</strong>のセキュリティ勧告をまとめて修正した。内訳は重大<strong>5件</strong>、高<strong>11件</strong>、中9件、低7件で、旧版はすべて影響を受ける。重大5件はいずれもmcp-server-gitの問題で、リポジトリ側に置いたgpg.programやfilter、submoduleの設定が、エージェントのgit_mergeやgit_addの操作中に実行されうる。高深刻度にはsymlinkや偽の.gitディレクトリで<code>--repository</code>の閉じ込めを抜ける問題が並び、filesystemサーバーにも読み取り専用ディレクトリの制限を回避できる問題があった。修正版はmcp-server-git 2026.12.5、server-filesystem 2.4.2などで、外部のリポジトリを扱わせる構成は更新が必要になる。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">修正した勧告</span><span class="metric-value ">32件</span></div>
+    <div class="metric"><span class="metric-label">重大</span><span class="metric-value down">5件</span></div>
+    <div class="metric"><span class="metric-label">高</span><span class="metric-value down">11件</span></div>
+    <div class="metric"><span class="metric-label">git用サーバー修正版</span><span class="metric-value up">2026.12.5</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>セキュリティ</strong>｜MCPサーバーを開発環境に入れているなら、版を確かめて上げる作業が今週の対応になる。信頼できないリポジトリをエージェントに開かせる構成は、修正版でも隔離した環境で動かすという線を、開発端末の防御策に加えられる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">MCPサーバーを個人で入れて試すメンバーは、入れた版を把握していないことが多い。各自が使っているMCPサーバーと版を一覧にさせると、依存関係を棚卸しする習慣を作るきっかけになる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      GitHub — modelcontextprotocol/servers Release v2.7.0 (2026/12/5)
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-2);">🌏</div>
+  <div>
+    <h2>政策・規制動向 ｜ 顧客需要とAIガバナンス</h2>
+    <span class="sub">デジタル庁 — 2026年12月3日発行（12月8日掲載） Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">08</span>
+  <div class="card-tag tag-policy">🌏 政策 12/8</div>
+  <h3>デジタル庁、ガバメントAI「源内」の基準を第2版に。職員が業務手順を「スキル」として書き出して府省庁横断で共有し、エージェントは権限の限定、人の承認、ログ、停止機能で統制する</h3>
+  <p class="summary">
+    デジタル庁は、政府職員向けの生成AI環境「源内」のガバナンス基準を改訂し、<strong>12月3日</strong>付の第2版を政策ページに掲載した（第1版は10月20日）。基準は、Claude CodeやCodexに代表されるAIコーディングエージェントの利用が世界で広がっていることを前提に、職員が自らエージェントを作って使う環境を示す。業務の目的、判断基準、参照資料、手順、例外処理を「スキル」として形式知化し、<strong>源内ライブラリ</strong>で府省庁横断に共有・再利用する。統制は、業務の性質と影響に応じた職員の監督、承認、介入、利用停止の仕組みと、ログの取得で行う。民間のエージェント製品に頼ると挙動や利用実態がブラックボックス化するおそれがあるとして、実行環境を内製する判断も明記した。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">版</span><span class="metric-value ">第2版</span></div>
+    <div class="metric"><span class="metric-label">発行日</span><span class="metric-value ">2026/12/3</span></div>
+    <div class="metric"><span class="metric-label">初版</span><span class="metric-value ">2026/10/20</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>結節</strong>｜政府が「手順をスキルとして書き出し、組織横断で再利用する」設計を公式の基準にした。顧客企業でエージェント導入の統制を説明するとき、権限の限定、承認、ログ、停止の4点を公的な基準として示せるため、AX支援で顧客の情報システム部門と合意を作る材料になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">業務を「目的、判断基準、手順、例外処理」に分けて書き出す型は、要件定義力を鍛えている層の練習課題としてそのまま使える。自分の担当業務を1つ選び、この型でスキルとして書かせると、暗黙の判断がどこにあるかが見える。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.digital.go.jp/policies/genai" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      デジタル庁 — 生成AI（源内基準 第2版、2026/12/3）
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-1);">🏢</div>
+  <div>
+    <h2>国内企業動向 ｜ 競合・隣接・スタートアップ</h2>
+    <span class="sub">TDnet・BRIDGE — 2026年12月8日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">09</span>
+  <div class="card-tag tag-market">🏢 資本提携 12/8</div>
+  <h3>ビジネスブレイン太田昭和、NICパートナーズに約61億円の第三者割当で筆頭株主が交代へ。手取りは全額を最大74億円の自社株買いに充て、AI時代のM&Aを進める体制を作る</h3>
+  <p class="summary">
+    経理・人事のBPOとコンサルティングを手がけるビジネスブレイン太田昭和は12月8日、日本企業成長投資のファンド傘下にあるNICパートナーズとの資本業務提携を決議した。新株<strong>387万株</strong>を1株<strong>1,589円</strong>で発行し、調達額は<strong>約61億円</strong>、発行済株式に対する割合は<strong>11.11%</strong>で、筆頭株主が交代する見込みだ。手取りは全額を自己株式の取得に充て、2027年1〜12月に<strong>74億円</strong>を上限とする自社株買いも同日に決議した。開示資料は、AIの急速な進化や安価なパッケージの台頭で事業環境が変わったと述べ、中計のM&A投資は「現時点で大きな投資進捗はなく」と認めている。ファンドと組んでM&Aの検討体制を強めることが提携の狙いである。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">調達額</span><span class="metric-value ">約61億円</span></div>
+    <div class="metric"><span class="metric-label">割当比率</span><span class="metric-value ">11.11%</span></div>
+    <div class="metric"><span class="metric-label">自社株買い上限</span><span class="metric-value ">74億円</span></div>
+    <div class="metric"><span class="metric-label">発行価格</span><span class="metric-value ">1,589円</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：コンサルとBPOを一体で提供する中堅事業者が、自力の成長ではなく買収による再編でAI時代に備える、と開示資料に書いた。人手のBPOがAIで価格を崩される前提で事業者が動いていることを示す事例で、納品の自動化を急ぐ理由を経営に説明するときの外部の材料になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">上場企業の適時開示は、事業者自身が環境変化をどう見ているかを一次情報で読める教材である。DXUのメンバーに、競合や隣接企業の開示資料から「事業環境の変化」の段落だけを読ませると、AI以前の業界インプットを増やす練習になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.release.tdnet.info/inbs/140120261208592938.pdf" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      TDnet — ビジネスブレイン太田昭和 第三者割当による新株式発行等に関するお知らせ（2026/12/8）
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">10</span>
+  <div class="card-tag tag-market">🏢 資金調達 12/8</div>
+  <h3>AX支援のSky Net、ANRIやa16z Scout Fundからプレシード調達。AIで業務システムを最短1週間、SIer委託の約10分の1の費用で作り直す「Genisys」を開始</h3>
+  <p class="summary">
+    サイバーセキュリティとAX支援を手がけるSky Netが、ANRI、a16z Scout Fundなどからプレシードで調達した（金額は非開示）。同時に始めたGenisysは、AIで業務フローを洗い出し、システムの開発、保守、改修を担う。同社によると、要件と資料がそろえば<strong>最短1週間</strong>で再構築でき、費用は同じ範囲をSIerに委託した場合の<strong>約10分の1</strong>という。外部から接続できる入口や権限外の情報取得を調べる脆弱性診断は<strong>10万円程度</strong>で受け、納品後はAIが診断、修正、機能追加を行い、変更はすべて同社のエンジニアがレビューする。最初の顧客は財閥系の総合商社で、グループ全体のAI活用テーマの選定から現場への実装までを担っている。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">再構築の期間</span><span class="metric-value up">最短1週間</span></div>
+    <div class="metric"><span class="metric-label">費用（SIer比）</span><span class="metric-value up">約1/10</span></div>
+    <div class="metric"><span class="metric-label">脆弱性診断</span><span class="metric-value ">約10万円</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>AXL</strong>｜AX支援の商材が、戦略立案から実装、保守までを固定の範囲と料金で請け負う形に寄ってきた。「SIer比10分の1」は自己申告だが、AX支援の商品ラインで実装と保守まで含めるかを整理するとき、外部の価格水準として比べられる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">変更をすべて人がレビューする前提でAIに保守を任せる体制は、少人数で多くのシステムを持つSREイネの運用設計と近い。レビュー担当が1人で何件まで見られるかを自分たちの数字で見積もる練習の題材になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://thebridge.jp/2026/12/skynet-anri-a16z-scout-pre-seed" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      BRIDGE — Sky Net、ANRIやa16z Scout Fundからプレシード調達（2026/12/8）
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-3);">🧭</div>
+  <div>
+    <h2>AXコンサル・支援 — 他社の商材と提供モデル</h2>
+    <span class="sub">ネクストスケール（PR TIMES）— 2026年12月8日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">11</span>
+  <div class="card-tag tag-research">🧭 価格調査 12/8</div>
+  <h3>AI支援132社のうち料金を公開するのは31.1%。AI研修は58.6%が公開する一方、AX支援は17.2%、AIコンサルは12.5%。伴走支援の月額は公開企業の中央値で20万円</h3>
+  <p class="summary">
+    ネクストスケールは、同社が作ったカオスマップ6種に載るAI支援企業のうち<strong>132社</strong>の公式サイトを12月7日時点で確かめ、料金の公開状況をまとめた。金額を公開していたのは<strong>41社（31.1%）</strong>。領域別ではAI研修が29社中17社（<strong>58.6%</strong>）と高く、AX支援は29社中5社（<strong>17.2%</strong>）、AIコンサルは24社中3社（<strong>12.5%</strong>）と上流ほど個別見積もりに寄る。公開企業の最低表示額の中央値は、AI研修が受講者1名あたり<strong>5.8万円</strong>（8社）、AI導入の伴走支援が月額<strong>20万円</strong>（7社）、AI開発が1件<strong>100万円</strong>（5社）だった。発表元は、中央値は「相場」ではなく、公開している会社の表示額の真ん中にすぎないと注意している。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">料金公開率（全体）</span><span class="metric-value ">31.1%</span></div>
+    <div class="metric"><span class="metric-label">AX支援の公開率</span><span class="metric-value down">17.2%</span></div>
+    <div class="metric"><span class="metric-label">伴走支援 月額中央値</span><span class="metric-value ">20万円</span></div>
+    <div class="metric"><span class="metric-label">研修 1名あたり中央値</span><span class="metric-value ">5.8万円</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>AXL</strong>｜AX支援の価格を公開している事業者は2割に満たず、研修だけが価格で比べられる市場になっている。AX支援の商品ラインで研修と伴走を分けて値付けするとき、どちらを公開価格にし、どちらを個別見積もりに残すかを決める外部の基準線になる。サンプルは5〜8社と小さい点に注意する。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">顧客提供の商材づくりに関わるメンバーは、自分たちの支援の値段を外部と比べた経験が少ない。この表の単位（1名あたり、月額、1件あたり）の違いを読み解かせると、価格は単位の設計から決まるという感覚を持たせられる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000000027.000176535.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — ネクストスケール AI支援会社132社の料金公開状況（2026/12/8）
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-3);">📚</div>
+  <div>
+    <h2>HBR — マネジメント・戦略インサイト</h2>
+    <span class="sub">HBR Cold Call（HBS）— 2026年12月8日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">12</span>
+  <div class="card-tag tag-hr">📚 HBS事例 12/8</div>
+  <h3>人間1,200人とAIエージェント20万体で8,500社超の顧客を支える中国の百融。エージェントに職位とKPIを持たせ、成果が出たときだけ課金する。1体に専門家、作り手、評価者の3人が付く</h3>
+  <p class="summary">
+    HBRのポッドキャストCold Callで、HBSのTsedal Neeley教授が中国のフィンテック企業、百融（Bairong）のケースを解説した。同社は<strong>1,200人</strong>超の社員と<strong>20万体</strong>のAIエージェントで、<strong>8,500社</strong>超の顧客を支えている。エージェントには職位、KPI、上司があり、役に立たなくなれば<strong>1時間</strong>で「退職」させる。料金はサブスクリプションではなく、エージェントが成果を出したときだけ受け取る「Results-as-a-Service」である。エージェント1体を作るのに、業務の専門家、技術の作り手、評価者の<strong>3人</strong>が関わる。専門家は評価者を兼ねられないほど対象に近いため、評価を別の人に分けているという。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">人間の社員</span><span class="metric-value ">1,200人超</span></div>
+    <div class="metric"><span class="metric-label">AIエージェント</span><span class="metric-value up">20万体</span></div>
+    <div class="metric"><span class="metric-label">顧客</span><span class="metric-value up">8,500社超</span></div>
+    <div class="metric"><span class="metric-label">1体に関わる人</span><span class="metric-value ">3人</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：成果が出たときだけ課金する事業を、エージェントの職位とKPIで回している実例である。納品の自動化を成果連動の価格にするなら、エージェントごとに成果指標と評価者を置く組織設計が前提になる、という論点を経営に示す材料になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">エージェント1体に専門家、作り手、評価者を分ける考え方は、DXUで業務の当事者と作り手が同じ人になりがちな問題への答えになる。作り手が自分の仕組みを評価しない体制をどう組むかを、メンバーと議論する題材に使える。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://hbr.org/podcast/2026/12/inside-bairongs-bet-on-a-performance-based-ai-workforce" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      HBR Cold Call — Inside Bairong&#x27;s Bet on a Performance-Based AI Workforce (2026/12/8)
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+</main>
+
+<footer class="footer">
+  <div class="disclaimer">
+    <p style="margin-bottom: 12px; color: var(--text); font-weight: 600; font-size: 14px;">
+      Daily Intelligence Brief
+    </p>
+    <p>本レポートは公開情報源に基づくAI生成サマリーであり、
+    投資助言や法的助言を構成するものではありません。
+    正確性については各出典をご確認ください。</p>
+    <p style="margin-top: 12px; opacity: 0.5;">
+      Generated by Claude — 2026年12月9日 — For internal use
+    </p>
+  </div>
+</footer>
+</body>
+</html>
