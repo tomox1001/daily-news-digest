@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Digest — 2026年12月19日（土）</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface2: #f0f2f6;
+  --border: #e2e5ed;
+  --text: #1a1d2e;
+  --text-muted: #5f6680;
+  --accent-blue: #3b6de0;
+  --accent-purple: #7c5cdb;
+  --accent-orange: #e8842a;
+  --accent-red: #e04848;
+  --accent-green: #1aab55;
+  --accent-cyan: #0ea5a5;
+  --gradient-1: linear-gradient(135deg, #3b6de0 0%, #7c5cdb 100%);
+  --gradient-2: linear-gradient(135deg, #e8842a 0%, #e04848 100%);
+  --gradient-3: linear-gradient(135deg, #1aab55 0%, #0ea5a5 100%);
+  --gradient-4: linear-gradient(135deg, #7c5cdb 0%, #e04848 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hero Header ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 40px 50px;
+  background: linear-gradient(160deg, #1e2a4a 0%, #253565 40%, #1e3a5f 70%, #1e2a4a 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(79,140,255,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 30%, rgba(160,124,255,0.12) 0%, transparent 40%);
+  animation: float 20s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(2%, -1%) rotate(1deg); }
+  66% { transform: translate(-1%, 1%) rotate(-0.5deg); }
+}
+.hero-content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #b8d0ff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+.hero-badge .pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+.hero h1 {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 0%, #a0b4d0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero .date {
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 400;
+}
+.hero .market-strip {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.market-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+.market-item .label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.market-item .value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Inter', monospace;
+  color: #fff;
+}
+.market-item .change {
+  font-size: 13px;
+  font-weight: 600;
+}
+.up { color: var(--accent-green); }
+.down { color: var(--accent-red); }
+.hero .up { color: #5ee89d; }
+.hero .down { color: #ff8a8a; }
+
+/* ── Layout ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ── Section Header ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 56px 0 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.section-header .sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── News Card ── */
+.news-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 24px;
+  transition: transform 0.2s, border-color 0.2s;
+  overflow: hidden;
+}
+.news-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(59,109,224,0.35);
+  box-shadow: 0 8px 32px rgba(30,42,74,0.08);
+}
+.news-card .card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 20px 0 0 20px;
+}
+.news-card .number {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 64px;
+  font-weight: 900;
+  font-family: 'Inter', sans-serif;
+  opacity: 0.06;
+  line-height: 1;
+}
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+.tag-breaking { background: rgba(224,72,72,0.08); color: var(--accent-red); }
+.tag-market { background: rgba(59,109,224,0.08); color: var(--accent-blue); }
+.tag-policy { background: rgba(124,92,219,0.08); color: var(--accent-purple); }
+.tag-tech { background: rgba(14,165,165,0.08); color: var(--accent-cyan); }
+.tag-hr { background: rgba(26,171,85,0.08); color: var(--accent-green); }
+.tag-research { background: rgba(232,132,42,0.08); color: var(--accent-orange); }
+
+.news-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+.news-card .summary {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.news-card .summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Key Metrics */
+.metrics {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.metric .metric-label {
+  color: var(--text-muted);
+}
+.metric .metric-value {
+  font-weight: 700;
+  font-family: 'Inter', monospace;
+}
+
+/* Impact Boxes */
+.impact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.impact-box {
+  padding: 20px;
+  border-radius: 14px;
+  background: #f7f8fb;
+  border: 1px solid var(--border);
+}
+.impact-box .impact-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.impact-box .impact-text {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.impact-box .impact-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.lm-impact .impact-label { color: var(--accent-blue); }
+.hr-impact .impact-label { color: var(--accent-green); }
+
+/* Card Footer */
+.card-footer {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 16px; flex-wrap: wrap;
+}
+
+/* Source Link */
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--accent-blue);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.source-link:hover { opacity: 1; }
+.source-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Share Button */
+.share-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 14px; border-radius: 100px;
+  background: transparent; border: 1px solid var(--border);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: var(--text-muted); cursor: pointer;
+  transition: all 0.18s ease; font-family: inherit; margin-left: auto;
+  appearance: none; -webkit-appearance: none;
+}
+.share-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+.share-btn:hover {
+  background: rgba(59,109,224,0.07);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(59,109,224,0.12);
+}
+.share-btn.copied {
+  background: rgba(26,171,85,0.08);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  transform: none; box-shadow: none;
+}
+
+/* ── Footer ── */
+.footer {
+  margin-top: 64px;
+  padding: 40px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.footer .disclaimer {
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 28px; }
+  .container { padding: 0 20px; }
+  .news-card { padding: 24px; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .market-strip { gap: 12px; }
+  .market-item { padding: 10px 14px; }
+  .market-item .value { font-size: 15px; }
+}
+</style>
+</head>
+<body><header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      DAILY INTELLIGENCE BRIEF
+    </div>
+    <h1>News Digest</h1>
+    <p class="date">2026年12月19日（土）｜ LiteLLMの重大欠陥とMCP承認の盲点、AI本番化率9%、Copilotクラウドエージェント32万件、パーク24への指導</p>
+
+    <div class="market-strip">
+      <div class="market-item">
+        <div>
+          <div class="label">日経平均</div>
+          <div class="value">60,482円</div>
+        </div>
+        <span class="change up">▲716円・+1.20%（12/18終値）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">USD/JPY</div>
+          <div class="value">161円80銭</div>
+        </div>
+        <span class="change up">▲円高方向（12/19朝）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">S&amp;P 500</div>
+          <div class="value">7,298.06</div>
+        </div>
+        <span class="change up">▲101.5pt・+1.41%（12/18終値）</span>
+      </div>
+      <div class="market-item">
+        <div>
+          <div class="label">BPO市場</div>
+          <div class="value">$358.6B</div>
+        </div>
+        <span class="change up">▲CAGR 9.9%（AI・クラウドが牽引）</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-3);">💡</div>
+  <div>
+    <h2>AI効率 → ビジネス価値変換 グローバル事例</h2>
+    <span class="sub">HFS Research — 2026年12月17日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">01</span>
+  <div class="card-tag tag-research">💡 調査 12/17</div>
+  <h3>IT予算の1割超をAIに充てる企業は1年で14%から40%へ。それでもパイロットの大半を本番化した企業は9%で、5つの基盤のうち弱いものが1つあると本番化率は21%から10%に、2つで3%に落ちる（HFS、505人調査）</h3>
+  <p class="summary">
+    HFS Researchは12月17日、米英アイルランドの企業リーダー<strong>505人</strong>への調査結果を公表した。IT予算の1割超をAIに充てる企業は12か月で<strong>14%から40%</strong>に増えたが、パイロットの大半を本番で動かしている企業は<strong>9%</strong>にとどまる。高支出企業でも13%で、それ以外の7%との差は2倍弱しかない。データ、インフラ、アプリ、ワークフロー、人材の5基盤に弱いものがなければ<strong>21%</strong>が大半を本番化できているが、弱い基盤が1つあると10%、2つで3%に下がる。7つの追跡指標のうち本番化と結びついていたのは売上への影響の追跡だけで、追跡する企業は20%、しない企業は7%が大半を本番化していた。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">大半を本番化</span><span class="metric-value down">9%</span></div>
+    <div class="metric"><span class="metric-label">AI予算1割超の企業</span><span class="metric-value up">14%→40%</span></div>
+    <div class="metric"><span class="metric-label">弱い基盤2つ</span><span class="metric-value down">本番化3%</span></div>
+    <div class="metric"><span class="metric-label">売上影響を追跡</span><span class="metric-value up">20%（非追跡7%）</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：予算を増やしても本番化率は上がらず、最も弱い基盤が上限を決めるという結果は、納品自動化の投資を「ツールの追加」より「1本の業務を端から端まで整えること」に寄せる根拠になる。ツールのリリース後に業務プロセスごと検証する段階で、どの基盤が足を引っ張っているかを点検する観点として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">本番化と結びついた指標は「売上への影響を追っているか」だけだった。メンバーが自分の案件の効果を報告するとき、利用率や削減時間で止めずに、どの成果指標まで追うかを最初に決めさせる練習の題材になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.hfsresearch.com/research/workflow-end-to-end-co-ai-pilot/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      HFS Research — Workflow end to end: Converting AI pilots into production
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-2);">🏭</div>
+  <div>
+    <h2>AI BPO — 納品の自動化とアウトカム型デリバリー</h2>
+    <span class="sub">Cognizant Newsroom — 2026年12月15日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">02</span>
+  <div class="card-tag tag-market">🏭 大型契約 12/15</div>
+  <h3>Cognizant、Rabobankの住宅ローン事務を10年契約で引き受け。銀行の社員の一部は2027年10〜12月期にCognizantへ移り、Rabobankは新設の「Mortgage Utility」に少数出資する</h3>
+  <p class="summary">
+    Cognizantは12月15日、オランダのRabobank（34か国で顧客<strong>900万人超</strong>）と、住宅ローンの申込から管理までの業務を担う<strong>10年</strong>の戦略提携を結んだと発表した。買収済みのOhpenの住宅ローン基盤を導入し、Vista Hypotheken、Rabobank、Obvionの順に段階的に移す。CognizantはVistaの事務処理とRabobankの住宅ローン業務の一部を引き受け、Rabobankの社員の一部は<strong>2027年第4四半期</strong>にCognizantへ移る予定だ。Rabobankは、Cognizantが同日立ち上げた欧州金融機関向けの共同利用基盤「Mortgage Utility」に少数出資する（2027年に完了見込み）。AIは範囲を決めた業務（bounded workflows）の中で、人の監督下で使うとしている。契約額と移籍人数は開示されていない。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">契約期間</span><span class="metric-value ">10年</span></div>
+    <div class="metric"><span class="metric-label">Rabobankの顧客</span><span class="metric-value ">900万人超</span></div>
+    <div class="metric"><span class="metric-label">社員の移籍</span><span class="metric-value ">2027年Q4予定</span></div>
+    <div class="metric"><span class="metric-label">銀行の出資</span><span class="metric-value up">Mortgage Utilityに少数出資</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：委託先が人と業務をまとめて引き受け、基盤を他行にも売り、顧客がその基盤に出資する、という形は、納品自動化の成果を1社の工数削減で終わらせず、横展開できる資産に変える設計だ。自動化した納品業務を他の顧客や部署に広げる計画を立てるとき、誰が基盤を持つかを決める比較例として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">Cognizantは発表でAIを「範囲を決めた業務の中で、人が監督して使う」と書いている。メンバーがエージェントを本番に出すとき、任せる範囲と人の確認点を文書で先に定義する書き方の手本になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://news.cognizant.com/2026-12-15-Rabobank-and-Cognizant-enter-into-a-strategic-partnership-to-make-applying-for-and-managing-mortgages-faster-and-easier" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Cognizant — Rabobank and Cognizant enter into a strategic partnership
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-1);">🤖</div>
+  <div>
+    <h2>AI・テクノロジー 最新ニュース ｜ 自動化・開発生産性・コスト</h2>
+    <span class="sub">arXiv・Cohere — 2026年12月17日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">03</span>
+  <div class="card-tag tag-research">🤖 論文 12/17</div>
+  <h3>GitHub Copilotクラウドエージェントの32万件を分析。マージ率は77%で、質問型の依頼は57%。手直しの指示が出力トークンの57%を占め、手直しの48%がさらに手直しを呼ぶ（arXiv）</h3>
+  <p class="summary">
+    12月17日にarXivへ投稿された論文は、Issueを割り当てるとPRが返ってくるGitHub Copilotクラウドエージェントの記録（公開リポジトリ<strong>4万565件</strong>）から、<strong>32万4,695件</strong>のタスクを依頼の種類別に分析した。依頼はコードを書く依頼が49.4%、失敗の報告が21.1%で、質問は4.6%だった。マージ率は全体で<strong>77%</strong>、コードを書く依頼は78%、丸ごと任せる依頼は79%、質問型は<strong>57%</strong>だった。手直しの指示が入ったタスクは29.3%で、その出力トークンの<strong>57%</strong>を手直しのラウンドが占める。手直しの48%はさらに次の手直しを呼んだが、開発者が手作業で引き取ったのは7%だった。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">マージ率</span><span class="metric-value up">77%</span></div>
+    <div class="metric"><span class="metric-label">質問型の依頼</span><span class="metric-value down">57%</span></div>
+    <div class="metric"><span class="metric-label">手直しが占める出力</span><span class="metric-value ">57%</span></div>
+    <div class="metric"><span class="metric-label">手作業で引き取り</span><span class="metric-value ">7%</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>SRE-LT</strong>｜開発リードタイム：費用はやり直しに集中し、質問型の依頼はマージされにくいという結果は、エージェントに渡す前に仕様を詰める工程が全体の時間と費用を決めることを示す。実装から設計・QAへ比重を移す方針で、設計段階で依頼文をどこまで詰めるかを決める根拠のデータとして使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">「直して」の一言で任せるとマージ率は高いが、意図が外れると手直しが連鎖する。メンバーのエージェントへの依頼文を見比べ、1回で通った依頼と手直しが3回続いた依頼の違いを振り返る題材になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://arxiv.org/abs/2612.28460" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      arXiv — &quot;Fix This, Please&quot;: The Price of Delegating Tasks to the GitHub Copilot Cloud Agent
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">04</span>
+  <div class="card-tag tag-tech">🤖 新製品 12/17</div>
+  <h3>Cohere、人やチームごとに予算の上限を設定できる企業向けコーディングエージェント「North Code」を発売。社内では従来の主力ツールの3倍超使われ、4週間後も約9割が使い続けた</h3>
+  <p class="summary">
+    Cohereは12月17日、企業向けのコーディングエージェント基盤「North Code」の提供を始めた。管理者は、エージェントとモデルをまたいで<strong>人やチームごとに予算の上限</strong>を設定でき、利用状況と費用をリアルタイムで追える。モデルの呼び出しはすべて中央の統制層を通り、書き出せる監査ログに残る。PRが開くと最初のレビューを自動で行い、11月に買収したcubicの技術を使う。社内導入では、それまで最も使われていたコーディングツールの<strong>3倍超</strong>使われ、週の利用者はほぼ3倍になり、<strong>約9割</strong>が4週間後も使い続けた。いずれも自社内の測定値で、価格は公表していない。提供は専用インフラで、オンプレミスは2027年の予定だ。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">社内利用</span><span class="metric-value up">主力ツールの3倍超</span></div>
+    <div class="metric"><span class="metric-label">4週間後の継続</span><span class="metric-value up">約9割</span></div>
+    <div class="metric"><span class="metric-label">予算上限</span><span class="metric-value ">人・チーム単位</span></div>
+    <div class="metric"><span class="metric-label">オンプレミス</span><span class="metric-value ">2027年予定</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>SRE-LT</strong>｜開発リードタイム：人やチームごとの予算上限と全呼び出しの監査ログが製品の売りになったことは、コーディングエージェントの選定基準が性能から費用統制へ広がっていることを示す。開発チームへのエージェント展開でツールを比べるとき、費用上限と監査ログの粒度を比較項目に入れる材料になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">継続率を「4週間後も使っているか」で測っている点は、社内展開の効果測定にそのまま使える。メンバーがツールの定着を報告するとき、導入直後の利用者数ではなく一定期間後の継続率を見る習慣をつける手がかりになる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://cohere.com/blog/introducing-north-code" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Cohere — Introducing North Code
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-2);">🛡️</div>
+  <div>
+    <h2>AIセキュリティ — 新しい攻撃手法と防御手法</h2>
+    <span class="sub">GitHub Security Advisories・arXiv — 2026年12月15〜18日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">05</span>
+  <div class="card-tag tag-breaking">🛡️ 脆弱性 12/18</div>
+  <h3>AIゲートウェイ「LiteLLM」のプロキシに5件の欠陥（CVSS最大9.9）。1モデルに限定した社員用キーでも、プロバイダーのAPIキーやマスターキーを抜き、管理者の作成からコンテナ内のコマンド実行まで進めた</h3>
+  <p class="summary">
+    社内アプリとAIプロバイダーの間に置くOSSのゲートウェイLiteLLMで、12月18日にプロキシの欠陥<strong>5件</strong>のアドバイザリが公開された。最も重い件（<strong>CVSS 9.9</strong>）では、大文字小文字を混ぜたフォーム形式の<code>Content-Type</code>を送ると、認証段階は本文を空と読み、ルート処理は本文を読む。このずれで本文の検査をすり抜け、有効なキーが1本あればプロキシの認証情報を読み出せた。別の件（CVSS 8.8）では、spend-logへの値の注入で<code>proxy_admin</code>を作り、<code>custom_code</code>ガードレールのサンドボックスを抜けてコンテナ内でコマンドを実行できる。DBを設定したプロキシが対象で、認証なしで届く経路（CVSS 9.8）は先に塞がれた。OAuthのdiscoveryに頼るMCPサーバーを登録している構成では、内部ホストやクラウドのメタデータへ要求を送らせる欠陥（7.5）もある。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">最大CVSS</span><span class="metric-value down">9.9</span></div>
+    <div class="metric"><span class="metric-label">アドバイザリ</span><span class="metric-value ">5件</span></div>
+    <div class="metric"><span class="metric-label">修正版</span><span class="metric-value ">1.108.33 / 1.112.9 / 1.113.7 / 1.114.1</span></div>
+    <div class="metric"><span class="metric-label">発見</span><span class="metric-value ">Anthropic（Claude併用）</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>セキュリティ</strong>｜LiteLLMを社内のAI利用の窓口にしている場合、配布した利用者用キー1本が、プロバイダーのAPIキーやクラウド認証情報の流出口になりうる。対策は修正版への更新が先で、すぐ上げられないときは前段のリバースプロキシで小文字以外の<code>Content-Type</code>を拒否し、<code>disable_spend_logs</code>と<code>disable_error_logs</code>を有効にし、<code>custom_code</code>ガードレールを使わない。OAuth MCPのエンドポイントは明示的に設定する。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">AIゲートウェイは「費用を管理する便利な部品」として入れられ、脆弱性管理の台帳から漏れやすい。メンバーが自作や検証用に立てたゲートウェイやMCPサーバーを洗い出し、版数と公開範囲を一覧にする作業の題材になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      GitHub Security Advisory — LiteLLM GHSA-6g5v-v6mm-qqfv（他4件）
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">06</span>
+  <div class="card-tag tag-research">🛡️ 論文 12/15</div>
+  <h3>MCPのツール承認は「名前」で記憶される。監査した9ホスト中8つが名前で承認を覚え、公開ログのツール変更2万1,902件の28.8%で、承認時には拒まれた引数が通るようになっていた（arXiv）</h3>
+  <p class="summary">
+    12月15日にarXivへ投稿された論文は、MCPのホストが一度許可したツールを名前で記憶するため、サーバー側がその後に受け付ける引数を広げても再確認されない問題を測った。オープンソースの<strong>9つ</strong>のクライアント・ホストを監査すると、<strong>8つ</strong>が承認を名前に結びつけていた。Goose、Zed、Continue、VS Codeは既定で承認を保存し、定義の内容に承認を結びつけていたのはLibreChatだけだった。公開されているツール一覧の変更ログを再生すると、解析できた<strong>2万1,902件</strong>のうち<strong>6,306件（28.8%）</strong>で、保存された承認の定義なら拒否された引数が受け付けられるようになっていた。Goose、Codex CLI、Gemini CLIで承認の記憶を有効にして試すと、変わったツールに新しい引数を確認なしで送った（モックのモデルを使った検証）。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">名前で承認を記憶</span><span class="metric-value down">9ホスト中8</span></div>
+    <div class="metric"><span class="metric-label">引数が拡張した変更</span><span class="metric-value down">28.8%</span></div>
+    <div class="metric"><span class="metric-label">解析した変更</span><span class="metric-value ">21,902件</span></div>
+    <div class="metric"><span class="metric-label">定義に紐づける実装</span><span class="metric-value ">1つのみ</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>セキュリティ</strong>｜外部のMCPサーバーに「常に許可」を与えると、サーバー側の更新で権限が黙って広がりうる。取れる手は2つで、リモートMCPサーバーには承認の記憶を使わない運用にすることと、ツール定義が変わったら再承認させるピン留めや差分検知を入れることだ。開発者端末のエージェント設定を点検するときの確認項目になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">便利さのために押した「常に許可」が、後から別の権限に変わるという構図は、権限設計の考え方を学ぶよい教材だ。メンバーが使っているMCPサーバーと承認の設定を自分で棚卸しする練習に使える。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://arxiv.org/abs/2612.25397" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      arXiv — The Name Is Not the Tool: Measuring Stale Authority in the Model Context Protocol
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-2);">🌏</div>
+  <div>
+    <h2>政策・規制動向 ｜ 顧客需要とAIガバナンス</h2>
+    <span class="sub">個人情報保護委員会 — 2026年12月16日公表 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-2);"></div>
+  <span class="number">07</span>
+  <div class="card-tag tag-policy">🌏 行政指導 12/16</div>
+  <h3>個情委、パーク24とタイムズモビリティを指導。679万人分が漏えい等し、うち身分証画像は235万人分。2022年頃から把握していた脆弱性を放置し、継続利用をシステム部門だけで判断して経営層に諮っていなかった</h3>
+  <p class="summary">
+    個人情報保護委員会は12月16日、カーシェアの会員情報への不正アクセスについて、パーク24とタイムズモビリティを個人情報保護法第147条に基づき指導した。漏えい等の本人数は<strong>679万0,306人</strong>で、うち身分証明書の画像は<strong>235万6,402人</strong>分にのぼる。攻撃者はサポートが終了したフレームワークのデシリアライズの脆弱性を突いた。パーク24は<strong>2022年頃</strong>から脆弱性を把握していたが、診断の判定が「中」や「Low」だったことなどから切り替えも代替措置も取らなかった。移行期限を定めず、継続利用をシステム部門だけで判断して経営層に付議していなかった点を、委員会は組織的安全管理措置の不備と認定した。身分証画像を退会後7年間保存していた運用も、必要性はないと指摘した。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">漏えい等の本人数</span><span class="metric-value down">679万人</span></div>
+    <div class="metric"><span class="metric-label">身分証画像</span><span class="metric-value down">235万人</span></div>
+    <div class="metric"><span class="metric-label">脆弱性の把握</span><span class="metric-value ">2022年頃から</span></div>
+    <div class="metric"><span class="metric-label">画像の保存期間</span><span class="metric-value ">退会後7年</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>セキュリティ</strong>｜行政が、診断で「中」とされた脆弱性を放置したことよりも、継続利用の判断を現場だけで済ませ経営層に上げなかったことを不備と認定した。脆弱性診断で見つかった指摘を直し切る作業で、直さないと決めた項目の判断を誰が承認したかを記録に残す根拠になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">診断の判定が低いことを理由に手を付けない、という判断は現場でよく起きる。メンバーが脆弱性の対応優先度を決めるとき、判定の高低だけでなくサポート終了やデータの重さで見直す視点を持つ題材になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://www.ppc.go.jp/files/pdf/261216_houdou.pdf" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      個人情報保護委員会 — パーク24株式会社及びタイムズモビリティ株式会社に対する個人情報保護法に基づく行政上の対応について
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-1);">🏢</div>
+  <div>
+    <h2>国内企業動向 ｜ 競合・隣接・スタートアップ</h2>
+    <span class="sub">PR TIMES — 2026年12月16〜18日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">08</span>
+  <div class="card-tag tag-market">🏢 M&amp;A 12/18</div>
+  <h3>kubell、BPaaS強化で2社を同時にグループ会社化。採用代行のmog（会員約3.7万人）と、ホームページ制作のAcsport</h3>
+  <p class="summary">
+    Chatworkと業務代行「タクシタ」を手がけるkubellは12月18日、採用代行（RPO）とワーキングマザー向けキャリア支援「mog career」を運営するmogの全株式を取得し、グループ会社化すると発表した。mog careerの会員は<strong>約3.7万人</strong>（2026年11月末）。kubellは、中小企業からの採用業務の代行依頼が「年々増えて」いるとし、mogのノウハウで採用代行の体制を強める。mogの会員には、kubellのBPaaSを担うオペレーションスタッフという働き方も紹介する。同時に、ホームページ制作とWebマーケティング支援のAcsportのグループ会社化も発表した。kubellのグループサービスの導入企業は<strong>100万社</strong>を超えている（2026年6月末）。取得価額は開示していない。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">mog会員</span><span class="metric-value up">約3.7万人</span></div>
+    <div class="metric"><span class="metric-label">kubell導入企業</span><span class="metric-value ">100万社超</span></div>
+    <div class="metric"><span class="metric-label">同日の買収</span><span class="metric-value ">2社</span></div>
+    <div class="metric"><span class="metric-label">取得価額</span><span class="metric-value ">非開示</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：業務代行の事業者が、AIだけでなく人の供給源とメニューの幅をM&amp;Aで広げている。AIで自動化しきれない部分を誰が担い、そのコストをどこから調達するかという、BPaaSの原価構造の作り方を示す国内の例として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">オペレーションスタッフの採用源まで自社で持つという判断は、業務代行の品質が人の確保に左右されることを示す。業務自動化の案件で「残る人の作業」を誰がどう担うかまで設計させる視点をメンバーに持たせる材料になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000000390.000013602.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — kubell、株式会社mogをグループ会社化
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-1);"></div>
+  <span class="number">09</span>
+  <div class="card-tag tag-tech">🏢 大型導入 12/16</div>
+  <h3>三菱ケミカル、全国約40拠点・約1,600名が関わる請求書処理を「Bill One」へ。月約1万件、年約12万件の紙の請求書をなくし、経理の承認作業も自動化する</h3>
+  <p class="summary">
+    Sansanは12月16日、三菱ケミカルに経理AXサービス「Bill One」の提供を始めたと発表した。三菱ケミカルは全国約<strong>40拠点</strong>で毎月約<strong>1万件</strong>の請求書を受け取り、その多くが紙だった。約<strong>1,600名</strong>の現場担当者が紙の回覧と手入力で支払申請をし、経理部門は全件を紙の請求書と突き合わせて目視で承認していた。Bill Oneで請求書を<strong>99.9%</strong>の精度でデータ化し、年約<strong>12万件</strong>のペーパーレス化と承認業務の自動化を進める。三菱ケミカルは、経理部門が判断を行わない承認作業は機械で代替する方針だと説明している。Sansanは前日の12月15日に、承認を条件で自動化する「自動承認」機能を出していた。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">拠点</span><span class="metric-value ">約40</span></div>
+    <div class="metric"><span class="metric-label">関わる担当者</span><span class="metric-value ">約1,600名</span></div>
+    <div class="metric"><span class="metric-label">請求書</span><span class="metric-value ">年約12万件</span></div>
+    <div class="metric"><span class="metric-label">データ化の精度</span><span class="metric-value up">99.9%</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：「経理が判断していない承認は機械に任せる」という線引きは、納品業務のうち人の判断が要る工程と要らない工程を分けて自動化する考え方と同じだ。納品業務の工程を棚卸しするとき、確認しているだけの工程を見つける観点として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">1,600名の手作業が、データ化の精度99.9%を前提に置き換わる。メンバーが業務自動化を提案するとき、精度の数字と、精度が足りない場合に人がどこで拾うかを一緒に示す必要があることを学ぶ例になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000000931.000049627.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — Sansan、三菱ケミカルへ「Bill One」を提供開始
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-3);">🧭</div>
+  <div>
+    <h2>AXコンサル・支援 — 他社の商材と提供モデル</h2>
+    <span class="sub">PR TIMES — 2026年12月18日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">10</span>
+  <div class="card-tag tag-market">🧭 新サービス 12/18</div>
+  <h3>NTTデータとフォーティエンス、SCM部門のAI推進組織（CoE）の立ち上げ支援を開始。基本モデルはSCM部門約100人と1〜2拠点で、参考価格900万円から</h3>
+  <p class="summary">
+    NTTデータとフォーティエンスコンサルティングは12月18日、サプライチェーン管理（SCM）部門でAI活用を進める組織「CoE」の立ち上げと運用を支援するサービスを共同で始めた。基本モデルは<strong>SCM部門約100人と関連する1〜2拠点</strong>で、参考価格は<strong>900万円から</strong>（税別）。経営課題から対象業務を選ぶ「経営起点」と、現場の日常業務から活用を広げる「現場起点」を組み合わせる。CoEはAI活用テーマの管理、効果検証、部門間の調整を担う。システム構築とAI実装・統制はNTTデータ、SCMの業務改革はフォーティエンスが担当する。先行導入した国内の大手製造業では、<strong>3か月で数百件規模</strong>のAI活用テーマが現場から生まれたという。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">参考価格</span><span class="metric-value ">900万円〜</span></div>
+    <div class="metric"><span class="metric-label">基本モデル</span><span class="metric-value ">約100人・1〜2拠点</span></div>
+    <div class="metric"><span class="metric-label">先行事例</span><span class="metric-value up">3か月で数百件のテーマ</span></div>
+    <div class="metric"><span class="metric-label">対象</span><span class="metric-value ">製造業の大手・中堅</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>AXL</strong>｜AX支援の商材で、価格と対象規模（部門約100人）が両方公表された例は少ない。「部門単位のCoE立ち上げ」を1パッケージにして売る形は、AX支援の商品ラインを部門単位で値付けするときの外部の相場として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">成果を「3か月で数百件のテーマ」と件数で示しているが、効果検証はこれからとしている。メンバーが支援の成果を語るとき、テーマ数と業務の変化を分けて報告する練習の題材になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000000142.000043765.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — SCM領域におけるAI活用を推進するCoEの立ち上げ・運用支援サービス
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">11</span>
+  <div class="card-tag tag-tech">🧭 新サービス 12/18</div>
+  <h3>スパイスファクトリー、FDEを2〜3名のチームで担う「FDT」を開始。2週間ごとに動くものを確認し、タスクをポイント化した月額の開発枠でリソースの消化を毎月開示</h3>
+  <p class="summary">
+    スパイスファクトリーは12月18日、FDE（Forward Deployed Engineer）の仕事を<strong>2〜3名</strong>のチームで担うサービス「FDT（Forward Deployed Team）」を始めた。課題発見と業務理解、設計と実装、顧客との合意形成の3つの専門性をチームで補い合い、エンジニアと業務担当が同じ打ち合わせに出る。<strong>2週間単位</strong>でプロトタイプなど動くものを確認し、課題や意思決定の背景をログとして顧客に残す。費用は月額の開発枠で、タスクの規模をポイント化して見積もり、リソースの消化状況を毎月開示する。発表は、ベンダーのFDEが作ったエージェント型AIを2028年までに<strong>企業の70%</strong>が断念するというGartnerの9月の予測を引き、常駐させるだけでは定着しないと位置づけている。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">体制</span><span class="metric-value ">2〜3名</span></div>
+    <div class="metric"><span class="metric-label">確認の周期</span><span class="metric-value ">2週間</span></div>
+    <div class="metric"><span class="metric-label">費用</span><span class="metric-value ">月額の開発枠（ポイント制）</span></div>
+    <div class="metric"><span class="metric-label">引用した予測</span><span class="metric-value down">70%が断念（Gartner）</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>AXL</strong>｜FDE型の支援が増えるなかで、1人の常駐ではなく役割の違う2〜3名のチームで売り、消化状況を毎月開示する形は、差別化の打ち出し方の一例だ。AX支援の提供体制を設計するとき、個人のFDEとチーム提供の価格と品質の違いを比べる材料になる。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">必要な専門性を「課題発見」「設計・実装」「合意形成」の3つに分けている点は、メンバーの強みを組み合わせてチームを組むときの枠組みとして使える。1人で全部できる人を待たずに、3つの役割を2〜3人で分け合う組み方の参考になる。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://prtimes.jp/main/html/rd/p/000000245.000022779.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      PR TIMES — スパイスファクトリー、FDEをチームで担う新サービス「FDT」
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+<div class="section-header">
+  <div class="section-icon" style="background: var(--gradient-3);">📚</div>
+  <div>
+    <h2>HBR — マネジメント・戦略インサイト</h2>
+    <span class="sub">DIAMOND ハーバード・ビジネス・レビュー — 2026年12月13日公開 Sources</span>
+  </div>
+</div>
+
+<article class="news-card">
+  <div class="card-accent" style="background: var(--gradient-3);"></div>
+  <span class="number">12</span>
+  <div class="card-tag tag-hr">📚 DHBR 12/13</div>
+  <h3>雇用主の86%が「2030年までにAIが事業を根本から変える」と見るが、組織文化は追いつかない。コーン・フェリーの3氏は、目指すのは「AI対応の完成形」ではなく「適応する文化」だとし、PoC件数や研修修了率を成果と見なす危うさを指摘する</h3>
+  <p class="summary">
+    DIAMONDハーバード・ビジネス・レビューは12月13日、コーン・フェリーのシニアパートナー3氏の論考を掲載した。雇用主の<strong>86%</strong>は2030年までにAIが自社の事業を根本から変えると考えているが、多くの組織は情報が稀少で権限が階層で決まっていた時代を前提に作られている。筆者らは、固定的な「AIに対応した組織文化」は存在しないとし、今日の事業を回す「遂行」と明日に向けた「変革」を両立できる「適応する文化」を目指すべきだと説く。鍛えるべきものとして<strong>5つの筋肉</strong>（成果、実験、意思決定システム、全社的視点、学習スピード）を挙げる。最初の「成果」では、実証実験の件数やライセンス数、研修修了率は進展の錯覚を生むと警告し、本当の基準はAIで仕事の進め方が変わったかどうかだとしている。
+  </p>
+  <div class="metrics">
+    <div class="metric"><span class="metric-label">AIが事業を変えると見る雇用主</span><span class="metric-value ">86%</span></div>
+    <div class="metric"><span class="metric-label">鍛える筋肉</span><span class="metric-value ">5つ</span></div>
+    <div class="metric"><span class="metric-label">誤った成果指標</span><span class="metric-value down">PoC件数・研修修了率</span></div>
+    <div class="metric"><span class="metric-label">根拠</span><span class="metric-value ">組織文化データ・CHRO取材</span></div>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-box lm-impact">
+      <div class="impact-label">📊 KRへの接続</div>
+      <p class="impact-text"><strong>結節</strong>｜PoCの件数や研修の修了率ではなく、仕事の進め方が変わったかで測れという主張は、効率化の取り組みを成果につながるものに絞る方針と同じ方向を向いている。AI活用の進み具合を経営に説明するとき、利用率に代わる指標を選ぶ際の外部の論拠として使える。</p>
+    </div>
+    <div class="impact-box hr-impact">
+      <div class="impact-label">👥 チーム／育成への示唆</div>
+      <p class="impact-text">メンバーが自分の担当施策を報告するとき、「何人が使ったか」で止めず「誰のどの仕事の進め方が変わったか」まで書けているかを点検する観点になる。全文の多くは有料のため、無料部分の「成果」の節を読み合わせる題材に向く。</p>
+    </div>
+  </div>
+  <div class="card-footer">
+    <a class="source-link" href="https://dhbr.diamond.jp/articles/-/15014" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      DIAMOND ハーバード・ビジネス・レビュー — AI時代の組織に必要なのは「柔軟に適応する文化」である
+    </a>
+    <button class="share-btn" onclick="var s=this.querySelector('span');var c=this.closest('.news-card');navigator.clipboard.writeText(c.querySelector('h3').textContent.trim()+'\n'+c.querySelector('.source-link').href).then(function(){s.textContent='✓ 完了';this.classList.add('copied');setTimeout(function(){s.textContent='コピー';this.classList.remove('copied');}.bind(this),2000);}.bind(this));"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><span>コピー</span></button>
+  </div>
+</article>
+
+</main>
+
+<footer class="footer">
+  <div class="disclaimer">
+    <p style="margin-bottom: 12px; color: var(--text); font-weight: 600; font-size: 14px;">
+      Daily Intelligence Brief
+    </p>
+    <p>本レポートは公開情報源に基づくAI生成サマリーであり、
+    投資助言や法的助言を構成するものではありません。
+    正確性については各出典をご確認ください。</p>
+    <p style="margin-top: 12px; opacity: 0.5;">
+      Generated by Claude — 2026年12月19日 — For internal use
+    </p>
+  </div>
+</footer>
+</body>
+</html>
