@@ -17,18 +17,16 @@ This document describes the exact HTML structure for the news digest output. The
 <body>
   <header class="hero">...</header>
   <main class="container">
-    <!-- SECTION 1: X(Twitter)で話題 -->            [2 cards]
-    <!-- SECTION 2: Google Trends 急上昇 -->         [1 card]
-    <!-- SECTION 3: YouTube AI動画 -->               [1 card]
-    <!-- SECTION 4: 中国SNSトレンド -->              [1 card]
-    <!-- SECTION 5: AI効率 → ビジネス価値変換 -->    [2 cards]
-    <!-- SECTION 6: AI BPO -->                       [2 cards]
-    <!-- SECTION 7: Product Hunt トレンド -->        [2 cards]
-    <!-- SECTION 8: AI・テクノロジー 最新ニュース --> [2–3 cards]
-    <!-- SECTION 9: 政策・規制動向 -->               [1–2 cards]
-    <!-- SECTION 10: 国内企業動向 -->                [2–3 cards]
-    <!-- SECTION 11: HBR -->                         [1–2 cards]
-    <!-- SECTION 12: Weekly EM/Product（月曜のみ） --> [2–3 cards]
+    <section class="top-picks">...</section>   [今日の3本]
+    <!-- SECTION 1: 開発プロセスのAIネイティブ化 -->        [2 cards]
+    <!-- SECTION 2: 原価と外部委託費の最適化 -->           [1–2 cards]
+    <!-- SECTION 3: AX支援 ｜ 他社の商材と顧客の事例 -->    [1–2 cards]
+    <!-- SECTION 4: AI活用の原理原則 -->                   [0–1 card]
+    <!-- SECTION 5: 対応が要るモデルとツールの変更 -->      [0–1 card]
+    <!-- SECTION 6: AIセキュリティ -->                     [0–1 card]
+    <!-- SECTION 7: 国内企業動向 -->                       [0–1 card]
+    <!-- SECTION 8: 政策・規制 -->                         [0–1 card]
+    <!-- SECTION 9: 育成とマネジメントの型 -->              [0–1 card, Mon: up to 2]
   </main>
   <footer class="footer">...</footer>
 </body>
@@ -45,48 +43,31 @@ This document describes the exact HTML structure for the news digest output. The
       DAILY INTELLIGENCE BRIEF
     </div>
     <h1>News Digest</h1>
-    <p class="date">[YYYY]年[M]月[D]日（[曜日]）｜ X バズ × Google Trends × YouTube × 中国SNS × AI ROI × AI BPO × Product Hunt × AI Tech × 政策・規制 × 国内企業動向 × HBR</p>
-
-    <div class="market-strip">
-      <!-- Fixed 4 market indicators -->
-      <div class="market-item">
-        <div>
-          <div class="label">日経平均</div>
-          <div class="value">[VALUE]円</div>
-        </div>
-        <span class="change up|down">[CHANGE TEXT]</span>
-      </div>
-      <div class="market-item">
-        <div>
-          <div class="label">USD/JPY</div>
-          <div class="value">[VALUE]</div>
-        </div>
-        <span class="change up|down">[CHANGE TEXT]</span>
-      </div>
-      <div class="market-item">
-        <div>
-          <div class="label">S&amp;P 500</div>
-          <div class="value">[VALUE]</div>
-        </div>
-        <span class="change up|down">[CHANGE TEXT]</span>
-      </div>
-      <div class="market-item">
-        <div>
-          <div class="label">BPO市場</div>
-          <div class="value">[VALUE]</div>
-        </div>
-        <span class="change up|down">[CHANGE TEXT]</span>
-      </div>
-    </div>
+    <p class="date">[YYYY]年[M]月[D]日（[曜日]）｜ 開発プロセス × 原価 × AX支援 × AI活用の原理原則 × セキュリティ × 国内企業動向 × 政策・規制 × 育成</p>
   </div>
 </header>
 ```
 
-Market strip guidelines:
-- Always exactly 4 items in the fixed order: 日経平均, USD/JPY, S&P 500, BPO市場（2026-09-05までは AI RPO市場。値はBPO市場全体の推計、変化欄にAIが牽引している旨を添える）
-- Use class "up" (green) for positive, "down" (red) for negative
-- Values should be concise (use abbreviations like $49.6B, ¥57,650)
-- 祝日・休場日は直近取引日のデータを使い、その旨を記載する
+市場指標の帯（market-strip）は2026-12-31に廃止した。ヒーローヘッダーに入れない。
+
+## 今日の3本
+
+`<main class="container">` の先頭、最初の節の前に置く。その日の判断に使える順に3本を選ぶ（選び方は SKILL.md Step 3）。
+
+```html
+<section class="top-picks">
+  <h2>今日の3本</h2>
+  <ol>
+    <li><a href="#card-[NN]">[カードの見出し]</a><span>[先に読む理由を1文]</span></li>
+    <li><a href="#card-[NN]">[カードの見出し]</a><span>[先に読む理由を1文]</span></li>
+    <li><a href="#card-[NN]">[カードの見出し]</a><span>[先に読む理由を1文]</span></li>
+  </ol>
+</section>
+```
+
+- リンク先は本文のカードの `id`（`card-01` の形）。カードの `<article class="news-card" id="card-[NN]">` に `id="card-[NN]"` を付ける
+- カードが3枚に満たない日は、ある枚数だけ並べる
+- 理由の1文に社内の固有名や個人名を書かない
 
 ## Section Header
 
@@ -105,28 +86,24 @@ Section assignments (this order is fixed and intentional):
 
 | # | Section | Gradient | Emoji | Tag Classes |
 |---|---------|----------|-------|-------------|
-| 1 | X(Twitter)で話題 — AI・テック最新バズ | gradient-4 | 🔥 | tag-breaking, tag-tech |
-| 2 | Google Trends 急上昇 — AIキーワード速報 | gradient-1 | 📈 | tag-tech, tag-breaking |
-| 3 | YouTube AI動画 — 海外テック深掘り | gradient-3 | ▶️ | tag-tech |
-| 4 | 中国SNSトレンド — 36Kr / 虎嗅 | gradient-2 | 🇨🇳 | tag-market, tag-tech |
-| 5 | AI効率 → ビジネス価値変換 グローバル事例 | gradient-3 | 💡 | tag-research, tag-market |
-| 6 | AI BPO — 納品の自動化とアウトカム型デリバリー | gradient-2 | 🏭 | tag-market, tag-research |
-| 7 | Product Hunt トレンド — 今週使えるエージェント／自動化ツール | gradient-4 | 🚀 | tag-tech |
-| 8 | AI・テクノロジー 最新ニュース ｜ 自動化・開発生産性・コスト | gradient-1 | 🤖 | tag-tech, tag-breaking, tag-market |
-| 9 | 政策・規制動向 ｜ 顧客需要とAIガバナンス | gradient-2 | 🌏 | tag-policy |
-| 10 | 国内企業動向 ｜ 競合・隣接・スタートアップ | gradient-1 | 🏢 | tag-market, tag-breaking |
-| 11 | HBR — マネジメント・戦略インサイト | gradient-3 | 📚 | tag-research, tag-hr |
-| 12 | Weekly EM/Product インテリジェンス（月曜のみ） | gradient-4 | 🌐 | tag-research, tag-tech |
+| 1 | 開発プロセスのAIネイティブ化 | gradient-1 | 🛠️ | tag-tech, tag-research |
+| 2 | 原価と外部委託費の最適化 | gradient-2 | 💴 | tag-market, tag-research |
+| 3 | AX支援 ｜ 他社の商材と顧客の事例 | gradient-3 | 🧭 | tag-market, tag-research |
+| 4 | AI活用の原理原則 | gradient-4 | 📐 | tag-research, tag-tech |
+| 5 | 対応が要るモデルとツールの変更 | gradient-1 | ⏰ | tag-breaking, tag-tech |
+| 6 | AIセキュリティ | gradient-2 | 🛡️ | tag-breaking, tag-tech |
+| 7 | 国内企業動向 | gradient-1 | 🏢 | tag-market, tag-breaking |
+| 8 | 政策・規制 | gradient-2 | 🌏 | tag-policy |
+| 9 | 育成とマネジメントの型 | gradient-3 | 📚 | tag-hr, tag-research |
 
-（2026-09-02更新: 6セクション時代の旧表を現行12セクションに差し替え。Section 10 を新設）
-（2026-09-05更新: Section 6 を AI RPO→AI BPO に改名、Section 7・8・9 の副題をKR接続の焦点に合わせて変更。CSSクラス・グラデーション・絵文字は変更なし）
+（2026-12-31更新: 14節を9節に組み替えた。番号は表示順。SKILL.md の節の表が正本。0枚の節は見出しごと省く）
 
 ## News Card
 
 ```html
-<article class="news-card">
+<article class="news-card" id="card-[NN]">
   <div class="card-accent" style="background: var(--gradient-N);"></div>
-  <span class="number">[01–15]</span>
+  <span class="number">[01–10]</span>
   <div class="card-tag [tag-class]">[EMOJI] [Date]</div>
   <h3>[Headline in Japanese]</h3>
   <p class="summary">
@@ -141,12 +118,12 @@ Section assignments (this order is fixed and intentional):
   </div>
   <div class="impact-grid">
     <div class="impact-box lm-impact">
-      <div class="impact-label">📊 KRへの接続</div>
-      <p class="impact-text"><strong>[KRラベル]</strong>｜[3本柱またはKR指標]：[どう効くか1文]。[河野の打ち手1文]</p>
+      <div class="impact-label">📊 判断への接続</div>
+      <p class="impact-text"><strong>[ラベル]</strong>｜[どの判断の、何の材料になるか。1〜2文]</p>
     </div>
     <div class="impact-box hr-impact">
-      <div class="impact-label">👥 チーム／育成への示唆</div>
-      <p class="impact-text">[直下15名のどの層・どの課題に効くか、誰に何を渡すか。2文まで]</p>
+      <div class="impact-label">🤝 渡すなら</div>
+      <p class="impact-text">[渡す先の役割]へ。添える問いは「[問いを1つ]」。</p>
     </div>
   </div>
   <div class="card-footer">
@@ -193,17 +170,16 @@ Vary gradients across cards for visual diversity:
 
 ### Impact Analysis Boxes
 
-EVERY card must have both impact boxes (CSS classes unchanged since the 2026-09-05 redesign; only the labels and content rules changed):
-1. **KRへの接続** (lm-impact): 先頭に SKILL.md Step 0 のKR接続ラベル（`KR1 AI BPO` / `KR2 営業生産性` / `KR3 中継業務` / `SRE-LT` / `SRE-マスク` / `AXL` / `結節` / `育成`）を `<strong>` で置く。次に「受注率・粗利率・設置率、またはKR指標のどれに、どう効くか」を1文。最後に河野が取る打ち手（ゲート判定への同席、外部依頼の遮断、BU長・経営との結節、メンバーへの直接介入のいずれか）を1文
-2. **チーム／育成への示唆** (hr-impact): 直下15名（DXU 9名・SREイネ 6名）のどの層・どの課題に効くか。能力開発（強化選手、要件定義力、AI以前の業界インプット）、26卒2名の立ち上げ、会議時間の制約、探索と実行の物差しの使い分けに接続する。LMIの人事部門や「企業のHR一般」への示唆は書かない
+EVERY card must have both impact boxes (CSS classes `lm-impact` / `hr-impact` are unchanged; the labels and content rules changed on 2026-12-31):
+1. **判断への接続** (lm-impact): 先頭に SKILL.md Step 0 のラベル（`原価` / `AX` / `開発プロセス` / `AI活用の基準` / `セキュリティ統括` / `育成` / `結節`）を `<strong>` で置き、どの判断の、何の材料になるかを1〜2文で書く。使える場面がなければ「参考」と書いて終える
+2. **渡すなら** (hr-impact): 渡す先の役割（原価の担当、AXの納品の担当、AXの営業に関わる人、開発プロセスの担当、CSIRT、育成の担当、AI研修を設計する人）と、渡すときに添える問いを1つ書く。個人名は書かない。渡す先がなければ「手元で使う記事」と書き、何に使うかを1文で添える
 
-Each box should be 1–2 sentences. Use `<strong>` for the KR label and the key number.
-
-The analysis should be specific and actionable. Do not write「注目すべき」「重要である」「〜すべき」「〜の検討が急務」— these hide who changes what. Name the KR, the metric, and the concrete move when a label fits naturally. A card is never rejected merely for lacking a clean KR label (2026-10-08: KR-label gating removed) — when no label fits, start the box with 「参考」or a plain note on why it matters to 河野's role (結節 / 育成 remain the defaults for Sections 9–11).
+Do not write「注目すべき」「重要である」「〜すべき」「〜の検討が急務」— these hide who changes what. 打ち手はダイジェストが決めない。「会議で共有する」「1枚添える」のような定型の打ち手は書かない。
 
 Example:
 ```html
-<p class="impact-text"><strong>KR1 AI BPO</strong>｜粗利率：Cognizantが請求時間からアウトカム課金へ転換した事実は、納品自動化の価格を成果連動にする裁量の根拠になる。9月の方針報告に業界の課金モデル転換を1枚添える。</p>
+<p class="impact-text"><strong>原価</strong>｜AIの利用料は、課金方式が変わった時点で棚卸しの基準が要ることを示す。やめる基準を持つ会社が17%という数字は、棚卸しを先に行う理由の説明に使える。</p>
+<p class="impact-text">原価の担当へ。添える問いは「残す基準を、利用回数と成果のどちらで決めるか」。</p>
 ```
 
 公開ページのため、分析ボックスに顧客名・メンバー名・内部の価格や数値目標・社内コード名を書かない（SKILL.md Step 0 の「公開ページに書かない情報」を参照）。
@@ -253,14 +229,12 @@ Each card should have 2–4 metrics. Guidelines:
 - Impact boxes should be actionable, not just descriptive
 
 ### Card Count
-- Target: 18–21 cards total across 11 sections (Mon: +2–3 for Section 12)
-- Sections 1–4 (速報系): 2+1+1+1 = 5 cards max
-- Section 5 (AI ROI): 2 / Section 6 (AI BPO): 2 / Section 7 (Product Hunt): 2
-- Section 8 (AI/Tech): 2–3 / Section 9 (政策・規制): 1–2 / Section 10 (国内企業): 2–3 / Section 11 (HBR): 1–2
-- Adjust based on the day's news importance, but never exceed 22 on a non-Monday
+- Target: 8 cards, maximum 10 (SKILL.md の節の表が正本)
+- Section 1: 2 / Section 2: 1–2 / Section 3: 1–2 / Section 4: 週2〜3 / Sections 5, 6, 8: 0–1 / Section 7: 1（なければ0）/ Section 9: 0–1（月曜は2まで）
+- 裏取りできる記事がない節は0枚にし、枚数を埋めない
 
 ### Card Numbering
-- Cards are numbered sequentially 01–15 across all sections
+- Cards are numbered sequentially 01–10 across all sections
 - Section 1 starts at 01, Section 2 continues from where Section 1 ended, etc.
 - The number appears as a large watermark in the top-right corner of each card
 - Section comments in HTML follow the pattern: `<!-- SECTION N: [Title] -->`
